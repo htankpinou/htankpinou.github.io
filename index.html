@@ -21,12 +21,8 @@ title: Accueil
 
     {% assign une = site.posts | where: "featured", true | first %}
     {% if une %}
-    <div class="une">
-      <span class="kicker">À la une</span>
-      <h2><a href="{{ une.url | relative_url }}">{{ une.title }}</a></h2>
-      <p>{{ une.excerpt | strip_html | truncatewords: 45 }}</p>
-      <a href="{{ une.url | relative_url }}">Lire la suite →</a>
-    </div>
+    <h2>À lire</h2>
+    <p><a href="{{ une.url | relative_url }}"><b>{{ une.title }}</b></a> <span class="date">({{ une.date | date: '%d/%m/%Y' }})</span>. {{ une.excerpt | strip_html | truncatewords: 40 }} [<a href="{{ une.url | relative_url }}">lire</a>]</p>
     {% endif %}
 
     {% assign recents = site.posts | where_exp: "p", "p.url != une.url" %}

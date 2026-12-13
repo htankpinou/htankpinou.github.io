@@ -22,7 +22,7 @@ permalink: /blog/
   {% if y != annee %}{% assign annee = y %}<h2 class="annee">{{ y }}</h2>{% endif %}
   {% capture slugs %}{% for t in post.tags %}{{ t | slugify }} {% endfor %}{% endcapture %}
   <div class="billet" data-tags="{{ slugs | strip }}">
-    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.featured %} <span class="badge">à la une</span>{% endif %}</h3>
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
     <p class="date">{{ post.date | date: '%d/%m/%Y' }}{% if post.tags.size > 0 %} · {{ post.tags | join: ', ' }}{% endif %}</p>
     <p>{{ post.excerpt | strip_html | truncatewords: 40 }}</p>
   </div>

@@ -15,7 +15,7 @@ Pour garder un brouillon non publié : laisse-le dans `_drafts/`. Il n'apparaît
 
 ## Mettre un billet « À la une »
 
-Dans l'en-tête du billet, mets `featured: true`. Il s'affiche en encadré sur l'accueil, avec son résumé.
+Dans l'en-tête du billet, mets `featured: true`. Il s'affiche sur l'accueil, rubrique « À lire », avec son résumé.
 S'il y en a plusieurs, c'est le plus récent qui est à la une. Remets `featured: false` pour l'enlever.
 
 ## Étiquettes
