@@ -1,7 +1,6 @@
 ---
 published: false   # passe à true quand le billet est prêt
 title: Découper le temps n'est pas neutre
-lead: Quand on passe du jour à la semaine, l'hypothèse d'échangeabilité peut tomber sans bruit.
 tags: [inférence causale, émulation d'essai cible]
 math: true
 ---
@@ -36,6 +35,4 @@ par_jour     <- agreger(cohorte, largeur = 1)
 par_semaine  <- agreger(cohorte, largeur = 7)
 ```
 
-<div class="takeaway" markdown="1">
-La largeur des intervalles fait partie du protocole : choisis-la, justifie-la et teste sa sensibilité.
-</div>
+> La largeur des intervalles fait partie du protocole : choisis-la, justifie-la et teste sa sensibilité.

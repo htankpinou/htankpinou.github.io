@@ -5,7 +5,7 @@ Site statique Jekyll, hébergé gratuitement sur GitHub Pages. Pas de base de do
 ## Mettre en ligne (10 minutes, une seule fois)
 
 1. Crée un compte sur github.com si besoin. Note ton pseudo (ex. `haroldtz`).
-2. Crée un **nouveau dépôt public** nommé exactement `Harold229.github.io`.
+2. Crée un **nouveau dépôt public** nommé exactement `htankpinou.github.io`.
 3. Dans `_config.yml`, remplace les deux `Harold229` par ton pseudo.
 4. Envoie les fichiers dans le dépôt :
    - **Sans terminal** : sur la page du dépôt, « Add file » → « Upload files », glisse tout le contenu du dossier (pas le dossier lui-même), puis « Commit changes ».
@@ -14,11 +14,11 @@ Site statique Jekyll, hébergé gratuitement sur GitHub Pages. Pas de base de do
      cd site-harold
      git init && git add . && git commit -m "Premier jet"
      git branch -M main
-     git remote add origin https://github.com/Harold229/Harold229.github.io.git
+     git remote add origin https://github.com/htankpinou/htankpinou.github.io.git
      git push -u origin main
      ```
 5. Dans le dépôt : **Settings → Pages → Source : « Deploy from a branch », branche `main`, dossier `/ (root)`**.
-6. Après 1 à 2 minutes, le site est en ligne sur `https://Harold229.github.io`.
+6. Après 1 à 2 minutes, le site est en ligne sur `https://htankpinou.github.io`.
 
 ## Écrire un billet « La Minute Stat »
 

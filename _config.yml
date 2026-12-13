@@ -13,7 +13,7 @@ baseurl: ""
 logo: /assets/img/logo.png
 defaults:
   - scope: { path: "" }
-    values: { image: /assets/img/carte-sociale.png }
+    values: { image: /assets/img/photo.jpg }
   - scope: { path: "", type: posts }
     values: { layout: post }
 
@@ -29,7 +29,7 @@ markdown: kramdown
 kramdown:
   math_engine: mathjax   # convertit $$…$$ pour KaTeX
   syntax_highlighter: rouge
-permalink: /minute-stat/:year/:title/
+permalink: /notes/:year/:title/
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
