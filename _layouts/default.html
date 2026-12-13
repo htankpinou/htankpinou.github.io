@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'fr' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% if page.math %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+  {% endif %}
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Accueil — Harold Tankpinou Zoumenou">
+      <svg class="mark" viewBox="0 0 1424 983" aria-hidden="true"><rect x="0" y="0" width="469" height="226"/><rect x="134" y="278" width="212" height="705"/><rect x="478" y="376" width="212" height="607"/><rect x="752" y="586" width="212" height="213"/><rect x="1012" y="0" width="212" height="983"/><rect x="1351" y="0" width="73" height="983"/></svg>
+      <span class="wordmark"><span class="family">TANKPINOU</span><span class="given">Harold</span></span>
+    </a>
+    <nav>
+      {% assign p = page.url %}
+      {% if site.posts.size > 0 %}<a href="{{ '/minute-stat/' | relative_url }}" {% if p contains '/minute-stat' %}aria-current="page"{% endif %}>La Minute Stat</a>{% endif %}
+      <a href="{{ '/recherche/' | relative_url }}" {% if p contains '/recherche' %}aria-current="page"{% endif %}>Recherche</a>
+      <a href="{{ '/a-propos/' | relative_url }}" {% if p contains '/a-propos' %}aria-current="page"{% endif %}>À propos</a>
+    </nav>
+  </header>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="links">
+      {% if site.email %}<a href="mailto:{{ site.email }}">E-mail</a>{% endif %}
+      {% if site.linkedin %}<a href="https://www.linkedin.com/in/{{ site.linkedin }}">LinkedIn</a>{% endif %}
+      {% if site.github %}<a href="https://github.com/{{ site.github }}">GitHub</a>{% endif %}
+      {% if site.orcid != "" %}<a href="https://orcid.org/{{ site.orcid }}">ORCID</a>{% endif %}
+      {% if site.scholar != "" %}<a href="https://scholar.google.com/citations?user={{ site.scholar }}">Scholar</a>{% endif %}
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </div>
+    <p>© {{ site.time | date: '%Y' }} {{ site.author }}</p>
+  </footer>
+</body>
+</html>

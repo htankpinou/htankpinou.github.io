@@ -1,0 +1,34 @@
+---
+layout: default
+title: Accueil
+---
+<section class="hero">
+  <p class="kicker">Médecin · Épidémiologiste · Doctorant</p>
+  <h1>Les données de santé ne parlent pas seules. <em>Il faut leur poser les bonnes questions.</em></h1>
+  <p>Je suis Harold Tankpinou Zoumenou, médecin spécialiste en santé publique et épidémiologie. Je travaille sur les parcours de soins, l'inférence causale à partir de données observationnelles et les entrepôts de données hospitaliers, entre Paris et Cotonou.</p>
+</section>
+
+<div class="now">
+  <strong>En ce moment</strong>
+  Thèse à Sorbonne Université / INSERM (iPLESP) : parcours de soins et admission en réanimation des patients atteints d'un cancer bronchopulmonaire, à partir de l'entrepôt de données de santé de l'AP-HP (OMOP-CDM).
+</div>
+
+{% if site.posts.size > 0 %}
+<h2 class="section-title">La Minute Stat</h2>
+<p>Des billets courts. Une idée de statistique ou d'épidémiologie à la fois, du code quand il le faut.</p>
+<ul class="post-list">
+  {% for post in site.posts limit:6 %}
+  <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%d/%m/%Y' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+  {% endfor %}
+</ul>
+<a class="more" href="{{ '/minute-stat/' | relative_url }}">Tous les billets →</a>
+{% endif %}
+
+<h2 class="section-title">Ce sur quoi je travaille</h2>
+<ul>
+  <li><strong>Émulation d'essais cibles</strong> et pondération (clonage-censure-pondération), et les biais qui naissent quand on découpe le temps.</li>
+  <li><strong>Analyse de séquences</strong> de parcours de soins (TraMineR) et modèles multi-états.</li>
+  <li><strong>Données massives hospitalières</strong> : OMOP-CDM, PySpark, NLP médical.</li>
+  <li><strong>Systèmes de santé ouest-africains</strong> : faire voyager les méthodes entre la France et le Bénin.</li>
+</ul>
+<a class="more" href="{{ '/recherche/' | relative_url }}">Publications et communications →</a>

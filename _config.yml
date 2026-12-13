@@ -1,0 +1,38 @@
+# ─── Identité ─────────────────────────────────────────────
+title: Harold Tankpinou Zoumenou
+tagline: Médecin épidémiologiste. Données de santé, inférence causale et systèmes de soins, entre la France et l'Afrique de l'Ouest.
+description: Site personnel de Harold Tankpinou Zoumenou, médecin spécialiste en santé publique et épidémiologie, doctorant à Sorbonne Université / INSERM.
+author: Harold Tankpinou Zoumenou
+lang: fr
+
+# Remplace par ton adresse GitHub Pages (ex. https://haroldtz.github.io)
+url: "https://Harold229.github.io"
+baseurl: ""
+
+# Image affichée quand on partage le site (LinkedIn, WhatsApp…)
+logo: /assets/img/logo.png
+defaults:
+  - scope: { path: "" }
+    values: { image: /assets/img/carte-sociale.png }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+# ─── Liens (laisse vide pour masquer) ──────────────────────
+email: harold.tankpinou@iplesp.upmc.fr
+linkedin: harold-tankpinou
+github: Harold229
+orcid: ""            # ex. 0000-0000-0000-0000
+scholar: ""          # identifiant Google Scholar
+
+# ─── Technique (rien à toucher) ────────────────────────────
+markdown: kramdown
+kramdown:
+  math_engine: mathjax   # convertit $$…$$ pour KaTeX
+  syntax_highlighter: rouge
+permalink: /minute-stat/:year/:title/
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+feed:
+  path: feed.xml
+exclude: [README.md, Gemfile, Gemfile.lock]

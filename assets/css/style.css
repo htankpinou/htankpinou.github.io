@@ -1,0 +1,155 @@
+/* ─────────────────────────────────────────────────────────
+   Charte : bleu pétrole + vert menthe, Montserrat + serif
+   Pour changer une couleur, modifie uniquement :root
+   ───────────────────────────────────────────────────────── */
+:root {
+  --petrole: #113943;      /* fond des visuels « La Minute Stat » */
+  --encre:   #1C3743;      /* couleur du logo */
+  --menthe:  #8EC79A;      /* accent */
+  --menthe-fonce: #2F7A4A; /* accent lisible sur fond blanc */
+
+  --bg: #ffffff;
+  --bg-soft: #F3F7F6;
+  --text: var(--encre);
+  --muted: #5C7078;
+  --line: #DCE5E4;
+  --link: var(--menthe-fonce);
+
+  --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --measure: 42rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0C2A32;
+    --bg-soft: #113943;
+    --text: #E7EFEE;
+    --muted: #9DB3B5;
+    --line: #23505B;
+    --link: var(--menthe);
+    --menthe-fonce: var(--menthe);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.125rem/1.7 var(--serif);
+  text-rendering: optimizeLegibility;
+}
+main, .site-header, .site-footer {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+img { max-width: 100%; height: auto; }
+
+/* ─── En-tête : reprise du logo ─────────────────────────── */
+.site-header {
+  display: flex; flex-wrap: wrap; gap: 1rem 2rem;
+  align-items: center; justify-content: space-between;
+  padding-top: 2rem; padding-bottom: 2rem;
+}
+.brand { display: flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; }
+.brand .mark { height: 2.1rem; width: auto; fill: currentColor; }
+.wordmark { display: flex; flex-direction: column; font-family: var(--sans); line-height: 1; }
+.wordmark .family { font-size: .62rem; font-weight: 600; letter-spacing: .06em; }
+.wordmark .given  { font-size: 1.45rem; font-weight: 600; letter-spacing: -.01em; margin-top: .12rem; }
+.site-header nav { display: flex; gap: 1.4rem; font: 500 .9rem var(--sans); }
+.site-header nav a { color: var(--muted); text-decoration: none; padding-bottom: .2rem; }
+.site-header nav a:hover, .site-header nav a[aria-current] { color: var(--text); box-shadow: inset 0 -2px 0 var(--menthe); }
+
+/* ─── Titres ───────────────────────────────────────────── */
+h1, h2, h3 { font-family: var(--sans); font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 2.4rem); margin: 0 0 1rem; }
+h2 { font-size: 1.3rem; margin: 3rem 0 1rem; }
+h3 { font-size: 1.05rem; margin: 2rem 0 .5rem; }
+
+/* Petit motif d'histogramme (rappel du logo) devant les titres de section */
+.section-title { display: flex; align-items: flex-end; gap: .7rem; }
+.section-title::before {
+  content: ""; flex: none; width: 1.1rem; height: .95rem;
+  background:
+    linear-gradient(var(--menthe), var(--menthe)) 0 100% / 28% 60% no-repeat,
+    linear-gradient(var(--menthe), var(--menthe)) 50% 100% / 28% 40% no-repeat,
+    linear-gradient(var(--menthe), var(--menthe)) 100% 100% / 28% 100% no-repeat;
+  margin-bottom: .2em;
+}
+
+/* ─── Accueil ──────────────────────────────────────────── */
+.hero { padding: 2.5rem 0 1rem; }
+.hero .kicker { font: 600 .75rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
+.hero h1 { font-size: clamp(2rem, 5.5vw, 2.9rem); max-width: 18ch; }
+.hero h1 em { font-style: normal; box-shadow: inset 0 -.32em 0 color-mix(in srgb, var(--menthe) 55%, transparent); }
+.hero p { font-size: 1.2rem; color: var(--text); max-width: 36rem; }
+
+.now {
+  background: var(--bg-soft); border-left: 3px solid var(--menthe);
+  padding: 1rem 1.25rem; margin: 2rem 0; font-size: 1rem;
+}
+.now strong { font-family: var(--sans); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: .3rem; }
+
+/* Liste des billets : date + titre, rien d'autre */
+.post-list { list-style: none; padding: 0; margin: 0; }
+.post-list li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.post-list time { font: 500 .8rem/1.9 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+.post-list a { color: var(--text); text-decoration: none; }
+.post-list a:hover { color: var(--link); text-decoration: underline; }
+.more { font: 500 .9rem var(--sans); margin-top: 1rem; display: inline-block; }
+
+/* ─── Billet ───────────────────────────────────────────── */
+.post header { margin: 1.5rem 0 2rem; }
+.meta { font: 500 .8rem var(--sans); color: var(--muted); letter-spacing: .04em; margin: 0 0 .6rem; }
+.lead { font-size: 1.25rem; color: var(--muted); font-style: italic; margin: 0; }
+.prose > * + * { margin-top: 1.1em; }
+.prose p, .prose ul, .prose ol { margin-bottom: 0; }
+.prose blockquote { margin: 1.5rem 0; padding: .2rem 0 .2rem 1.2rem; border-left: 3px solid var(--menthe); color: var(--muted); font-style: italic; }
+.prose hr { border: 0; text-align: center; margin: 2.5rem 0; }
+.prose hr::after { content: "▁ ▂ ▃"; color: var(--menthe); letter-spacing: .3em; }
+.prose table { border-collapse: collapse; width: 100%; font: .9rem var(--sans); }
+.prose th, .prose td { padding: .45rem .6rem; border-bottom: 1px solid var(--line); text-align: left; }
+.prose th { font-weight: 600; }
+.prose figure { margin: 2rem 0; }
+.prose figcaption { font: .85rem var(--sans); color: var(--muted); margin-top: .5rem; }
+
+/* L'encadré « En une phrase » — le côté Seth Godin */
+.takeaway { background: var(--petrole); color: #fff; padding: 1.2rem 1.4rem; margin: 2rem 0; font: 500 1.05rem/1.55 var(--sans); }
+.takeaway::before { content: "En une phrase"; display: block; color: var(--menthe); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .4rem; }
+
+/* Code (R / Python) — le côté Frank Harrell */
+code { font: .88em var(--mono); background: var(--bg-soft); padding: .1em .3em; border-radius: 3px; }
+pre { overflow-x: auto; background: var(--petrole); color: #E7EFEE; padding: 1rem 1.2rem; border-radius: 4px; font-size: .85rem; line-height: 1.55; }
+pre code { background: none; padding: 0; font-size: inherit; }
+.highlight .c, .highlight .c1, .highlight .cm { color: #8FA9AD; font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kr, .highlight .kc { color: var(--menthe); }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sd { color: #F2C98A; }
+.highlight .m, .highlight .mi, .highlight .mf { color: #F2A38A; }
+.highlight .nf, .highlight .nb { color: #9DD3E0; }
+.highlight .o, .highlight .p { color: #CFE0DE; }
+
+.post-nav { display: flex; justify-content: space-between; gap: 1rem; margin: 3.5rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); font: 500 .9rem var(--sans); }
+
+/* ─── Recherche ────────────────────────────────────────── */
+.pubs { list-style: none; padding: 0; }
+.pubs li { margin: 0 0 1.3rem; padding-left: 1rem; border-left: 2px solid var(--line); }
+.pubs li:hover { border-left-color: var(--menthe); }
+.pubs .venue { font: .85rem var(--sans); color: var(--muted); display: block; }
+.tag { font: 600 .65rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--menthe-fonce); background: color-mix(in srgb, var(--menthe) 22%, transparent); padding: .15rem .45rem; border-radius: 2px; margin-left: .3rem; vertical-align: .15em; }
+
+/* ─── Pied de page ─────────────────────────────────────── */
+.site-footer { margin-top: 5rem; padding-top: 1.5rem; padding-bottom: 3rem; border-top: 1px solid var(--line); font: .85rem var(--sans); color: var(--muted); }
+.site-footer .links { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+.site-footer .links a { color: var(--muted); text-decoration: none; }
+.site-footer .links a:hover { color: var(--text); }
+
+@media (max-width: 560px) {
+  body { font-size: 1.05rem; }
+  .post-list li { grid-template-columns: 1fr; gap: 0; }
+}
