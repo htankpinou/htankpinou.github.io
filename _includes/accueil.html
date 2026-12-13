@@ -1,0 +1,28 @@
+{% comment %} Partie automatique de l'accueil : billet à lire, derniers billets, actualités {% endcomment %}
+{% assign lang = page.lang | default: 'fr' %}
+{% assign t = site.data.i18n[lang] %}
+{% assign billets = site.posts | where: "lang", lang %}
+{% assign une = billets | where: "featured", true | first %}
+{% if une %}
+<h2>{{ t.to_read }}</h2>
+<p><a href="{{ une.url | relative_url }}"><b>{{ une.title }}</b></a> <span class="date">({{ une.date | date: t.date_format }})</span>. {{ une.excerpt | strip_html | truncatewords: 40 }} [<a href="{{ une.url | relative_url }}">{{ t.read }}</a>]</p>
+{% endif %}
+
+{% assign recents = billets | where_exp: "p", "p.url != une.url" %}
+{% if recents.size > 0 %}
+<h2>{{ t.latest_posts }}</h2>
+<ul class="billets">
+  {% for post in recents limit: 3 %}
+  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="date">— {{ post.date | date: t.date_format }}</span></li>
+  {% endfor %}
+</ul>
+<p><a href="{{ t.blog_url | relative_url }}">{{ t.all_posts }}</a></p>
+{% endif %}
+
+<h2>{{ t.news }}</h2>
+<ul class="news">
+  {% for n in site.data.actualites limit: 6 %}
+  {% if lang == 'en' %}{% assign d = n.date_en | default: n.date %}{% assign x = n.text_en | default: n.texte %}{% else %}{% assign d = n.date %}{% assign x = n.texte %}{% endif %}
+  <li><span class="date">{{ d }}</span> {{ x | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if n.lien %} [<a href="{{ n.lien }}">{{ t.link }}</a>]{% endif %}</li>
+  {% endfor %}
+</ul>

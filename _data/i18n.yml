@@ -1,0 +1,51 @@
+# Textes de l'interface, en français et en anglais.
+fr:
+  home: Accueil
+  research: Recherche
+  blog: Blog
+  teaching: Enseignement
+  home_url: /
+  research_url: /recherche/
+  blog_url: /blog/
+  teaching_url: /enseignement/
+  role: Médecin épidémiologiste
+  to_read: À lire
+  read: lire
+  latest_posts: Derniers billets
+  all_posts: Tous les billets →
+  news: Actualités
+  link: lien
+  all: Tout
+  soon: Premier billet bientôt.
+  min_read: min de lecture
+  share: Partager
+  rss: Flux RSS du blog
+  updated: "Dernière mise à jour :"
+  date_format: "%d/%m/%Y"
+  switch_label: English
+  switch_short: EN
+en:
+  home: Home
+  research: Research
+  blog: Blog
+  teaching: Teaching
+  home_url: /en/
+  research_url: /en/research/
+  blog_url: /en/blog/
+  teaching_url: /en/teaching/
+  role: Physician epidemiologist
+  to_read: Featured
+  read: read
+  latest_posts: Latest posts
+  all_posts: All posts →
+  news: News
+  link: link
+  all: All
+  soon: First post coming soon.
+  min_read: min read
+  share: Share
+  rss: Blog RSS feed
+  updated: "Last updated:"
+  date_format: "%b %-d, %Y"
+  switch_label: Français
+  switch_short: FR

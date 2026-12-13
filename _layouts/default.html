@@ -1,10 +1,25 @@
 <!doctype html>
-<html lang="{{ site.lang | default: 'fr' }}">
+{% assign lang = page.lang | default: site.lang | default: 'fr' %}
+{% if lang == 'en' %}{% assign other = 'fr' %}{% else %}{% assign other = 'en' %}{% endif %}
+{% assign t = site.data.i18n[lang] %}
+{% assign t_other = site.data.i18n[other] %}
+{% comment %} Page équivalente dans l'autre langue (même "ref") {% endcomment %}
+{% assign twin = nil %}
+{% if page.ref %}
+  {% assign twin = site.pages | where: "ref", page.ref | where: "lang", other | first %}
+  {% unless twin %}{% assign twin = site.posts | where: "ref", page.ref | where: "lang", other | first %}{% endunless %}
+{% endif %}
+{% if twin %}{% assign twin_url = twin.url %}{% else %}{% assign twin_url = t_other.home_url %}{% endif %}
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo %}
   {% feed_meta %}
+  {% if twin %}
+  <link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="{{ other }}" href="{{ twin.url | absolute_url }}">
+  {% endif %}
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   {% if page.math %}
@@ -15,16 +30,17 @@
 <body>
   <header class="topbar">
     <div class="wrap">
-      <a class="name" href="{{ '/' | relative_url }}">
+      <a class="name" href="{{ t.home_url | relative_url }}">
         <svg class="mark" viewBox="0 0 1424 983" aria-hidden="true"><rect x="0" y="0" width="469" height="226"/><rect x="134" y="278" width="212" height="705"/><rect x="478" y="376" width="212" height="607"/><rect x="752" y="586" width="212" height="213"/><rect x="1012" y="0" width="212" height="983"/><rect x="1351" y="0" width="73" height="983"/></svg>
         Harold Tankpinou Zoumenou
       </a>
       <nav>
         {% assign p = page.url %}
-        <a href="{{ '/' | relative_url }}" {% if p == '/' %}class="on"{% endif %}>Accueil</a>
-        <a href="{{ '/recherche/' | relative_url }}" {% if p contains '/recherche' %}class="on"{% endif %}>Recherche</a>
-        <a href="{{ '/blog/' | relative_url }}" {% if p contains '/blog' %}class="on"{% endif %}>Blog</a>
-        <a href="{{ '/enseignement/' | relative_url }}" {% if p contains '/enseignement' %}class="on"{% endif %}>Enseignement</a>
+        <a href="{{ t.home_url | relative_url }}" {% if p == t.home_url %}class="on"{% endif %}>{{ t.home }}</a>
+        <a href="{{ t.research_url | relative_url }}" {% if p contains t.research_url %}class="on"{% endif %}>{{ t.research }}</a>
+        <a href="{{ t.blog_url | relative_url }}" {% if page.ref == 'blog' or page.layout == 'post' %}class="on"{% endif %}>{{ t.blog }}</a>
+        <a href="{{ t.teaching_url | relative_url }}" {% if p contains t.teaching_url %}class="on"{% endif %}>{{ t.teaching }}</a>
+        <a class="lang" href="{{ twin_url | relative_url }}" hreflang="{{ other }}" lang="{{ other }}" title="{{ t.switch_label }}">{{ t.switch_short }}</a>
       </nav>
     </div>
   </header>
@@ -34,7 +50,7 @@
   </main>
 
   <footer class="wrap">
-    <a href="{{ '/feed.xml' | relative_url }}">Flux RSS du blog</a> · Dernière mise à jour : {{ site.time | date: '%d/%m/%Y' }}
+    <a href="{{ '/feed.xml' | relative_url }}">{{ t.rss }}</a> · {{ t.updated }} {{ site.time | date: t.date_format }}
   </footer>
 </body>
 </html>

@@ -2,6 +2,8 @@
 layout: default
 title: Enseignement
 permalink: /enseignement/
+lang: fr
+ref: teaching
 ---
 
 # Enseignement

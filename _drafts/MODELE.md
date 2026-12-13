@@ -1,7 +1,8 @@
 ---
 title: Le titre de ta réflexion
 tags: [santé publique]      # une ou plusieurs étiquettes
-featured: false             # true = affiché « À la une » sur l'accueil
+featured: false             # true = affiché « À lire » sur l'accueil
+ref:                        # facultatif : même mot dans la version FR et EN d'un billet pour les relier
 math: false                 # true si le billet contient des équations
 ---
 

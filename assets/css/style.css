@@ -30,6 +30,8 @@ img { max-width: 100%; }
 .topbar nav { display: flex; flex-wrap: wrap; gap: 22px; font: bold 15px "Trebuchet MS", Verdana, sans-serif; }
 .topbar nav a { color: #fff; }
 .topbar nav a.on { color: #8ec79a; }
+.topbar nav a.lang { border: 1px solid rgba(255,255,255,.5); padding: 0 6px; font-size: 13px; }
+.topbar nav a.lang:hover { text-decoration: none; background: rgba(255,255,255,.12); }
 
 main.wrap { padding-top: 32px; padding-bottom: 40px; }
 

@@ -1,7 +1,11 @@
 # Actualités affichées sur l'accueil (les plus récentes en haut).
-# Ajoute une ligne « - date / texte / lien (facultatif) ».
+# date / texte = version française ; date_en / text_en = version anglaise ; lien facultatif.
 - date: Juin 2026
+  date_en: June 2026
   texte: "**Nouvel article** : prescription de métronidazole en soins primaires au Sud-Bénin, *BMC Infectious Diseases*."
+  text_en: "**New paper**: metronidazole prescription in primary care in South Benin, *BMC Infectious Diseases*."
   lien: https://doi.org/10.1186/s12879-026-13717-5
 - date: "2026"
+  date_en: "2026"
   texte: "**Communication orale** sélectionnée à ISCB 47, Fribourg."
+  text_en: "**Oral presentation** selected at ISCB 47, Fribourg."

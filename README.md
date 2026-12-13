@@ -28,6 +28,27 @@ S'il y en a plusieurs, c'est le plus récent qui est à la une. Remets `featured
 - **Blog** : liste par année, filtre par étiquette, temps de lecture, boutons de partage (LinkedIn, WhatsApp, e-mail).
 - **Flux RSS** : `/feed.xml`, pour ceux qui veulent suivre le blog.
 
+## Site bilingue (français / anglais)
+
+Chaque page existe en deux versions, reliées par le bouton **FR | EN** en haut à droite :
+
+| Page | Français | Anglais |
+|---|---|---|
+| Accueil (biographie) | `index.html` | `en/index.html` |
+| Recherche | `recherche.md` | `en/research.md` |
+| Enseignement | `enseignement.md` | `en/teaching.md` |
+| Blog (introduction) | `blog.html` | `en/blog.html` |
+| Actualités | `_data/actualites.yml` : champs `date` / `texte` | mêmes lignes : `date_en` / `text_en` |
+| Menus et boutons | `_data/i18n.yml` (partie `fr`) | `_data/i18n.yml` (partie `en`) |
+
+**Quand tu modifies une page, pense à modifier sa jumelle.**
+
+**Billets de blog :**
+- en français → dans `_posts/` (comme avant) ;
+- en anglais → dans `_posts/en/`.
+Chaque blog n'affiche que les billets de sa langue. Pour relier un billet à sa traduction (le bouton FR | EN mène alors directement à l'autre version), mets le même mot dans `ref:` des deux billets, par exemple `ref: entrepots`.
+Un billet sans traduction est normal : le bouton renvoie alors vers l'accueil de l'autre langue.
+
 ## Modifier le reste
 
 | Je veux changer…                  | Fichier                    |

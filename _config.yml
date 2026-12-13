@@ -15,7 +15,10 @@ defaults:
   - scope: { path: "" }
     values: { image: /assets/img/photo.jpg }
   - scope: { path: "", type: posts }
-    values: { layout: post }
+    values: { layout: post, lang: fr }
+  # Billets en anglais : à placer dans _posts/en/
+  - scope: { path: "_posts/en", type: posts }
+    values: { lang: en, permalink: "/en/blog/:year/:title/" }
 
 # ─── Liens (laisse vide pour masquer) ──────────────────────
 email: harold.tankpinou@iplesp.upmc.fr
