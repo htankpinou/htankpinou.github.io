@@ -1,5 +1,4 @@
 ---
-published: false   # passe à true quand le billet est prêt
 title: Découper le temps n'est pas neutre
 tags: [inférence causale, émulation d'essai cible]
 math: true

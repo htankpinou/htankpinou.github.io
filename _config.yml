@@ -29,7 +29,7 @@ markdown: kramdown
 kramdown:
   math_engine: mathjax   # convertit $$…$$ pour KaTeX
   syntax_highlighter: rouge
-permalink: /notes/:year/:title/
+permalink: /blog/:year/:title/
 plugins:
   - jekyll-feed
   - jekyll-seo-tag

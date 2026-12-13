@@ -23,8 +23,8 @@
         {% assign p = page.url %}
         <a href="{{ '/' | relative_url }}" {% if p == '/' %}class="on"{% endif %}>Accueil</a>
         <a href="{{ '/recherche/' | relative_url }}" {% if p contains '/recherche' %}class="on"{% endif %}>Recherche</a>
+        <a href="{{ '/blog/' | relative_url }}" {% if p contains '/blog' %}class="on"{% endif %}>Blog</a>
         <a href="{{ '/enseignement/' | relative_url }}" {% if p contains '/enseignement' %}class="on"{% endif %}>Enseignement</a>
-        {% if site.posts.size > 0 %}<a href="{{ '/notes/' | relative_url }}" {% if p contains '/notes' %}class="on"{% endif %}>Notes</a>{% endif %}
       </nav>
     </div>
   </header>
@@ -34,7 +34,7 @@
   </main>
 
   <footer class="wrap">
-    Dernière mise à jour : {{ site.time | date: '%d/%m/%Y' }}
+    <a href="{{ '/feed.xml' | relative_url }}">Flux RSS du blog</a> · Dernière mise à jour : {{ site.time | date: '%d/%m/%Y' }}
   </footer>
 </body>
 </html>

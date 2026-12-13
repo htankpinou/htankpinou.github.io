@@ -1,5 +1,4 @@
 ---
-published: false   # passe à true quand le billet est prêt
 title: Pourquoi La Minute Stat
 tags: [méta]
 ---

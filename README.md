@@ -1,69 +1,45 @@
-# Site de Harold Tankpinou Zoumenou
+# Site de Harold Tankpinou Zoumenou — htankpinou.github.io
 
-Site statique Jekyll, hébergé gratuitement sur GitHub Pages. Pas de base de données, pas de thème externe : tout tient dans ce dossier.
+Site Jekyll publié automatiquement par GitHub Pages à chaque modification. Tout se fait depuis le navigateur, sans rien installer.
 
-## Mettre en ligne (10 minutes, une seule fois)
+## Écrire un billet de blog
 
-1. Crée un compte sur github.com si besoin. Note ton pseudo (ex. `haroldtz`).
-2. Crée un **nouveau dépôt public** nommé exactement `htankpinou.github.io`.
-3. Dans `_config.yml`, remplace les deux `Harold229` par ton pseudo.
-4. Envoie les fichiers dans le dépôt :
-   - **Sans terminal** : sur la page du dépôt, « Add file » → « Upload files », glisse tout le contenu du dossier (pas le dossier lui-même), puis « Commit changes ».
-   - **Avec terminal** :
-     ```bash
-     cd site-harold
-     git init && git add . && git commit -m "Premier jet"
-     git branch -M main
-     git remote add origin https://github.com/htankpinou/htankpinou.github.io.git
-     git push -u origin main
-     ```
-5. Dans le dépôt : **Settings → Pages → Source : « Deploy from a branch », branche `main`, dossier `/ (root)`**.
-6. Après 1 à 2 minutes, le site est en ligne sur `https://htankpinou.github.io`.
+1. Sur GitHub, ouvre le dossier `_drafts/` et copie le contenu de `MODELE.md`.
+2. Ouvre le dossier `_posts/` → **Add file → Create new file**.
+3. Nomme le fichier `AAAA-MM-JJ-titre-court.md` (ex. `2026-12-20-pourquoi-je-blogue.md`).
+4. Colle le modèle, écris, puis **Commit changes**. Le billet est en ligne en 1 à 2 minutes.
 
-## Écrire un billet « La Minute Stat »
+Le **premier paragraphe** sert de résumé sur l'accueil et dans la liste du blog.
 
-Crée un fichier dans `_posts/` nommé `AAAA-MM-JJ-titre-court.md` :
+Pour garder un brouillon non publié : laisse-le dans `_drafts/`. Il n'apparaît pas sur le site.
 
-```markdown
----
-title: Le titre du billet
-lead: Une phrase d'accroche (facultatif).
-tags: [survie, R]
-math: true        # seulement si le billet contient des équations
----
+## Mettre un billet « À la une »
 
-Ton texte en Markdown.
+Dans l'en-tête du billet, mets `featured: true`. Il s'affiche en encadré sur l'accueil, avec son résumé.
+S'il y en a plusieurs, c'est le plus récent qui est à la une. Remets `featured: false` pour l'enlever.
 
-<div class="takeaway" markdown="1">
-Le message à retenir, en une phrase.
-</div>
-```
+## Étiquettes
 
-- **Équations** : `$$ ... $$` sur des lignes à part pour une équation centrée, ou dans une phrase pour une formule en ligne (avec `math: true`).
-- **Code** : bloc ```` ```r ```` ou ```` ```python ````.
-- **Images** : dépose-les dans `assets/img/` puis `![Légende](/assets/img/mon-graphique.png)`.
-- Un billet daté dans le futur n'apparaît qu'à cette date.
+`tags: [réflexion, Afrique]` dans l'en-tête. Sur la page Blog, des boutons permettent de filtrer par étiquette.
 
-Sur GitHub, tu peux aussi créer le fichier directement depuis le navigateur (« Add file » → « Create new file »).
+## Ce qui se met à jour tout seul
 
-## Modifier
+- **Accueil** : billet à la une, 3 derniers billets, actualités.
+- **Blog** : liste par année, filtre par étiquette, temps de lecture, boutons de partage (LinkedIn, WhatsApp, e-mail).
+- **Flux RSS** : `/feed.xml`, pour ceux qui veulent suivre le blog.
 
-| Je veux changer…                  | Fichier                          |
-|-----------------------------------|----------------------------------|
-| Titre, liens, e-mail, ORCID       | `_config.yml`                    |
-| Texte d'accueil                   | `index.html`                     |
-| Publications, enseignement        | `recherche.md`                   |
-| Biographie                        | `a-propos.md`                    |
-| Couleurs, polices                 | `assets/css/style.css` (`:root`) |
-| En-tête, pied de page             | `_layouts/default.html`          |
+## Modifier le reste
 
-## Charte graphique
+| Je veux changer…                  | Fichier                    |
+|-----------------------------------|----------------------------|
+| Actualités de l'accueil           | `_data/actualites.yml`     |
+| Biographie                        | `index.html`               |
+| Publications, thèse               | `recherche.md`             |
+| Enseignement                      | `enseignement.md`          |
+| Photo                             | `assets/img/photo.jpg`     |
+| E-mail, LinkedIn, GitHub          | `_config.yml`              |
+| Couleurs                          | `assets/css/style.css` (en haut) |
 
-- Bleu pétrole `#113943`, bleu du logo `#1C3743`, vert menthe `#8EC79A`
-- Titres et interface en Montserrat ; texte long en Source Serif 4 ; code en JetBrains Mono
-- Monogramme vectorisé : `assets/img/monogramme.svg` (aussi utilisé comme favicon)
-- Image de partage sur les réseaux : `assets/img/carte-sociale.png`
+## Écrire des équations
 
-## Nom de domaine perso (facultatif)
-
-Achète un domaine (ex. `haroldtankpinou.com`), crée un fichier `CNAME` contenant uniquement ce nom, puis configure le DNS selon la doc GitHub Pages (« Managing a custom domain »).
+Mets `math: true` dans l'en-tête, puis `$$ ... $$` pour une équation.

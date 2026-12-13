@@ -1,6 +1,21 @@
 ---
 layout: default
 ---
-<h1>{{ page.title }}</h1>
-<p class="date">{{ page.date | date: '%d/%m/%Y' }}</p>
-{{ content }}
+{% assign mots = content | strip_html | number_of_words %}
+{% assign minutes = mots | divided_by: 200 | plus: 1 %}
+<article class="post">
+  <h1>{{ page.title }}</h1>
+  <p class="date">{{ page.date | date: '%d/%m/%Y' }} · {{ minutes }} min de lecture{% if page.tags.size > 0 %} · {{ page.tags | join: ', ' }}{% endif %}</p>
+  {{ content }}
+</article>
+
+<p class="partage">Partager :
+  <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | uri_escape }}">LinkedIn</a> ·
+  <a href="https://wa.me/?text={{ page.title | append: ' ' | append: page.url | absolute_url | uri_escape }}">WhatsApp</a> ·
+  <a href="mailto:?subject={{ page.title | uri_escape }}&body={{ page.url | absolute_url | uri_escape }}">E-mail</a>
+</p>
+
+<nav class="suite">
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+  {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>{% endif %}
+</nav>

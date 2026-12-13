@@ -1,0 +1,48 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+---
+<h1>Blog</h1>
+<p>Des réflexions sur l'épidémiologie, les données de santé, la recherche et les systèmes de soins, entre la France et l'Afrique de l'Ouest. <a href="{{ '/feed.xml' | relative_url }}">[RSS]</a></p>
+
+{% if site.posts.size == 0 %}
+<p><i>Premier billet bientôt.</i></p>
+{% else %}
+{% assign tags = site.posts | map: 'tags' | join: ',' | split: ',' | uniq | sort %}
+{% if tags.size > 0 %}
+<p class="filtres">
+  <button class="on" data-tag="">Tout</button>
+  {% for t in tags %}<button data-tag="{{ t | slugify }}">{{ t }}</button>{% endfor %}
+</p>
+{% endif %}
+
+{% for post in site.posts %}
+  {% assign y = post.date | date: '%Y' %}
+  {% if y != annee %}{% assign annee = y %}<h2 class="annee">{{ y }}</h2>{% endif %}
+  {% capture slugs %}{% for t in post.tags %}{{ t | slugify }} {% endfor %}{% endcapture %}
+  <div class="billet" data-tags="{{ slugs | strip }}">
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.featured %} <span class="badge">à la une</span>{% endif %}</h3>
+    <p class="date">{{ post.date | date: '%d/%m/%Y' }}{% if post.tags.size > 0 %} · {{ post.tags | join: ', ' }}{% endif %}</p>
+    <p>{{ post.excerpt | strip_html | truncatewords: 40 }}</p>
+  </div>
+{% endfor %}
+
+<script>
+document.querySelectorAll('.filtres button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.filtres button').forEach(function (x) { x.classList.remove('on'); });
+    b.classList.add('on');
+    var t = b.dataset.tag;
+    document.querySelectorAll('.billet').forEach(function (el) {
+      el.style.display = !t || (' ' + el.dataset.tags + ' ').indexOf(' ' + t + ' ') > -1 ? '' : 'none';
+    });
+    document.querySelectorAll('.annee').forEach(function (h) {
+      var n = h.nextElementSibling, vis = false;
+      while (n && !n.classList.contains('annee')) { if (n.classList.contains('billet') && n.style.display !== 'none') vis = true; n = n.nextElementSibling; }
+      h.style.display = vis ? '' : 'none';
+    });
+  });
+});
+</script>
+{% endif %}

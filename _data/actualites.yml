@@ -1,0 +1,7 @@
+# Actualités affichées sur l'accueil (les plus récentes en haut).
+# Ajoute une ligne « - date / texte / lien (facultatif) ».
+- date: Juin 2026
+  texte: "**Nouvel article** : prescription de métronidazole en soins primaires au Sud-Bénin, *BMC Infectious Diseases*."
+  lien: https://doi.org/10.1186/s12879-026-13717-5
+- date: "2026"
+  texte: "**Communication orale** sélectionnée à ISCB 47, Fribourg."

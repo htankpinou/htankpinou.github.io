@@ -19,10 +19,32 @@ title: Accueil
     <p>Ma thèse étudie les parcours de soins et l'admission en réanimation des patients atteints d'un cancer bronchopulmonaire, à partir de l'entrepôt de données de santé de l'AP-HP. Avant la thèse, j'ai été health data scientist à l'AP-HP (2022–2024). J'ai obtenu mon doctorat en médecine à l'Université d'Abomey-Calavi (Bénin), puis un master en statistique, modélisation et sciences des données en santé à l'Université de Limoges.</p>
     <p>Je garde des collaborations actives au Bénin (IRSP Ouidah, FSS Cotonou).</p>
 
+    {% assign une = site.posts | where: "featured", true | first %}
+    {% if une %}
+    <div class="une">
+      <span class="kicker">À la une</span>
+      <h2><a href="{{ une.url | relative_url }}">{{ une.title }}</a></h2>
+      <p>{{ une.excerpt | strip_html | truncatewords: 45 }}</p>
+      <a href="{{ une.url | relative_url }}">Lire la suite →</a>
+    </div>
+    {% endif %}
+
+    {% assign recents = site.posts | where_exp: "p", "p.url != une.url" %}
+    {% if recents.size > 0 %}
+    <h2>Derniers billets</h2>
+    <ul class="billets">
+      {% for post in recents limit: 3 %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="date">— {{ post.date | date: '%d/%m/%Y' }}</span></li>
+      {% endfor %}
+    </ul>
+    <p><a href="{{ '/blog/' | relative_url }}">Tous les billets →</a></p>
+    {% endif %}
+
     <h2>Actualités</h2>
-    <ul>
-      <li><b>Communication orale</b> sélectionnée à ISCB 47, Fribourg (2026).</li>
-      <li><b>Nouvel article</b> : prescription de métronidazole en soins primaires au Sud-Bénin, <i>BMC Infectious Diseases</i> (2026). [<a href="https://doi.org/10.1186/s12879-026-13717-5">article</a>]</li>
+    <ul class="news">
+      {% for n in site.data.actualites limit: 6 %}
+      <li><span class="date">{{ n.date }}</span> {{ n.texte | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if n.lien %} [<a href="{{ n.lien }}">lien</a>]{% endif %}</li>
+      {% endfor %}
     </ul>
   </div>
 </div>

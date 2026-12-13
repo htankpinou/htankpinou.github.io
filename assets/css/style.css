@@ -70,3 +70,23 @@ footer.wrap::before { content: ""; display: block; border-top: 1px solid var(--r
   .side img { max-width: 200px; margin: 0 auto 14px; }
   p { text-align: left; }
 }
+
+/* Accueil : billet à la une */
+.une { background: #eef4f2; border-left: 4px solid var(--bar); padding: 14px 18px; margin: 26px 0 8px; }
+.une h2 { margin: 4px 0 8px; font-size: 20px; }
+.une h2 a { color: var(--text); }
+.une p { margin-bottom: 8px; }
+.kicker { font: bold 12px "Trebuchet MS", Verdana, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--bar); }
+.billets li, .news li { margin-bottom: 6px; }
+.news .date { margin-right: 6px; }
+
+/* Blog */
+.filtres button { font: 13px "Trebuchet MS", Verdana, sans-serif; background: none; border: 1px solid var(--rule); padding: 3px 10px; margin: 0 4px 6px 0; cursor: pointer; color: var(--text); }
+.filtres button.on { background: var(--bar); border-color: var(--bar); color: #fff; }
+.billet { margin-bottom: 18px; }
+.billet h3 { margin: 0 0 2px; }
+.billet .date { margin: 0 0 4px; font-size: 14px; }
+.badge { font: bold 11px "Trebuchet MS", Verdana, sans-serif; background: #8ec79a; color: var(--bar); padding: 1px 6px; vertical-align: middle; }
+.post .date { margin-top: -8px; font-size: 14px; }
+.partage { margin-top: 30px; font-size: 14px; color: var(--muted); }
+.suite { display: flex; justify-content: space-between; gap: 20px; margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 15px; }
