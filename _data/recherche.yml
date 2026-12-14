@@ -1,4 +1,5 @@
-# Thèmes de recherche affichés en haut de la page Recherche (français / anglais).
+# Thèmes de recherche affichés en pastilles en haut de la page Recherche (français / anglais).
+# Le champ texte n'est pas affiché pour l'instant.
 fr:
   titre: Mes thèmes de recherche
   themes:
