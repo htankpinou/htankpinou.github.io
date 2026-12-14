@@ -169,6 +169,21 @@ b, strong { font-weight: 700; }
 .question p:last-child { margin: 0; color: var(--texte-doux); font-size: 16px; }
 .section--filet { border-top: 1px solid var(--filet); }
 
+/* Newsletter */
+.nl { flex: 0 1 460px; }
+.suivre__texte { flex: 1 1 360px; }
+.nl__label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 8px; color: var(--nuit); }
+.nl__ligne { display: flex; gap: 8px; flex-wrap: wrap; }
+.nl__champ { flex: 1 1 220px; min-height: 48px; padding: 0 18px; font: inherit; font-size: 16px; color: var(--nuit); background: #fff; border: 2px solid #fff; border-radius: 999px; }
+.nl__champ:focus { outline: none; border-color: var(--nuit); }
+.nl__btn { cursor: pointer; font-family: inherit; }
+.nl__rgpd { font-size: 13px; margin: 10px 0 0 !important; color: var(--nuit); }
+.nl__rgpd a { color: var(--nuit); font-weight: 700; }
+.nl__retour { font-weight: 700; margin: 8px 0 0 !important; }
+.nl__retour:empty { display: none; }
+.suivre__autres { margin-top: 12px !important; font-size: 14px; font-weight: 500; }
+.suivre__autres a { color: var(--nuit); }
+
 /* Rester en contact */
 .suivre { background: var(--menthe); padding: 56px 0; }
 .suivre__in { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
@@ -352,3 +367,4 @@ b, strong { font-weight: 700; }
   .suite { grid-template-columns: 1fr; }
   .suite__lien--droite { text-align: left; }
 }
+.nw { white-space: nowrap; }

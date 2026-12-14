@@ -1,0 +1,16 @@
+# Publications et communications (les plus récentes en haut). Affichées sur Recherche / Research.
+# citation : texte de la référence. **gras** pour ton nom, *italique* pour la revue.
+# note_en : précision ajoutée sur la page anglaise (facultatif).
+articles:
+  - citation: "**Tankpinou Zoumenou H**, Affolabi D, Kohoun R, Sandjakian L, Faucher JF (2026). Primary care metronidazole prescription in public and private facilities of South Benin: a register-based cross-sectional study. *BMC Infectious Diseases*, 26."
+    doi: 10.1186/s12879-026-13717-5
+  - citation: "Ale OAJ, Ale BM, Koutangni OL, Akpi SG, Alogou ARK, Damassoh KGD, Youm E, Wakaba NN, Assogba CO, **Tankpinou Zoumenou H**, Amahowe F, Ale FBG (2025). Prevalence and associated factors of overweight and obesity among people living with HIV on antiretroviral therapy in a national hospital in Benin. *Scientific Reports*, 15, 43593."
+    doi: 10.1038/s41598-025-06449-0
+  - citation: "**Tankpinou Zoumenou H**, Chippaux JP, Fachehoun P, Priuli G, Massougbodji A (2023). Évaluation d'un protocole thérapeutique de prise en charge des envenimations ophidiennes au Bénin. *Médecine Tropicale et Santé Internationale*, 3(4)."
+    doi: 10.48327/mtsi.v3i4.2023.451
+    note_en: "[Assessment of a therapeutic protocol for the management of snakebite envenomations in Benin.] In French."
+communications:
+  - texte: "Communication orale, *47th Conference of the International Society for Clinical Biostatistics (ISCB 47)*, Fribourg, 2026."
+    text_en: "Oral presentation, *47th Conference of the International Society for Clinical Biostatistics (ISCB 47)*, Fribourg, 2026."
+  - texte: "Prix du meilleur poster, *Actualités du Pharo*, Marseille, 2020."
+    text_en: "Best poster award, *Actualités du Pharo*, Marseille, 2020."

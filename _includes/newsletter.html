@@ -1,0 +1,12 @@
+{% assign lang = page.lang | default: 'fr' %}{% assign t = site.data.i18n[lang] %}{% assign nl = site.data.newsletter %}
+{% if nl.actif %}
+<form class="nl" {% if nl.formulaire != "" %}action="{{ nl.formulaire }}" method="post" target="_blank"{% endif %} data-bientot="{{ t.nl_bientot }}" data-merci="{{ t.nl_merci }}">
+  <label class="nl__label" for="nl-email-{{ include.id | default: 'a' }}">{{ t.nl_label }}</label>
+  <div class="nl__ligne">
+    <input class="nl__champ" id="nl-email-{{ include.id | default: 'a' }}" type="email" name="{{ nl.champ_email | default: 'EMAIL' }}" autocomplete="email" placeholder="{{ t.nl_placeholder }}" required>
+    <button class="btn btn--nuit nl__btn" type="submit">{{ t.nl_bouton }}</button>
+  </div>
+  <p class="nl__rgpd">{{ t.nl_rgpd }} <a href="{{ t.privacy_url | relative_url }}">{{ t.nl_rgpd_lien }}</a></p>
+  <p class="nl__retour" role="status" aria-live="polite"></p>
+</form>
+{% endif %}

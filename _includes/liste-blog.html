@@ -4,7 +4,7 @@
 <div class="wrap page">
   <header class="page__tete">
     <h1>{{ page.titre }}</h1>
-    <p class="page__intro">{{ page.intro }} <a href="{{ '/feed.xml' | relative_url }}">{{ t.rss }}</a></p>
+    <p class="page__intro">{{ page.intro }}</p>
   </header>
 {% if billets.size == 0 %}
   <div class="vide vide--carte">

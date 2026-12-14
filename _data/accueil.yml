@@ -34,7 +34,7 @@ fr:
     - q: "Un entrepôt de données de santé ?"
       r: "Une base sécurisée qui rassemble les informations produites pendant les soins à l'hôpital, pour faire de la recherche."
   suivre_titre: "On reste en contact ?"
-  suivre_texte: "Je publie les nouveaux textes au fil de l'eau. Le plus simple pour ne rien manquer : LinkedIn, ou le flux RSS."
+  suivre_texte: "Je publie les nouveaux textes au fil de l'eau. Pour ne rien manquer, recevez-les directement dans votre boîte mail."
 en:
   bonjour: "Hi, I'm Harold."
   lead: "I'm a physician and epidemiologist. My job: making health data speak, to better understand patients' care pathways and help them get better care."
@@ -70,4 +70,4 @@ en:
     - q: "A health data warehouse?"
       r: "A secure database that brings together the information produced during hospital care, for research."
   suivre_titre: "Shall we keep in touch?"
-  suivre_texte: "I publish new pieces as they come. The easiest way not to miss any: LinkedIn, or the RSS feed."
+  suivre_texte: "I publish new pieces as they come. To miss none, get them straight in your inbox."

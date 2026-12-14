@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: 'fr' %}
+{% assign pub = site.data.publications %}
+<div class="wrap page">
+  <div class="prose prose--large">
+    <h1>{{ page.title }}</h1>
+    {{ content }}
+    <h2>{% if lang == 'en' %}Publications{% else %}Articles publiés{% endif %}</h2>
+    <ul class="pubs">
+      {% for a in pub.articles %}<li>{{ a.citation | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if lang == 'en' and a.note_en %} {{ a.note_en }}{% endif %}{% if a.doi %} <span class="links">[<a href="https://doi.org/{{ a.doi }}">DOI</a>]</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    <h2>{% if lang == 'en' %}Presentations and awards{% else %}Communications{% endif %}</h2>
+    <ul class="pubs">
+      {% for c in pub.communications %}{% if lang == 'en' %}{% assign x = c.text_en | default: c.texte %}{% else %}{% assign x = c.texte %}{% endif %}<li>{{ x | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>

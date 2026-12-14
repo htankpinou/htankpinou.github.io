@@ -2,13 +2,27 @@
 
 Site Jekyll publié automatiquement par GitHub Pages à chaque modification. Tout se fait depuis le navigateur, sans rien installer.
 
+## Modifier le site sans toucher au code (espace d'écriture)
+
+1. Va sur **https://app.pagescms.org** et connecte-toi avec ton compte GitHub.
+2. Choisis le dépôt `htankpinou/htankpinou.github.io`.
+3. Dans le menu de gauche : **Carnet** (écrire un texte), **Actualités**, **Publications**, **Pages** (À propos, Recherche…), **Textes de l'accueil**, **Coordonnées**.
+4. Pour un nouveau texte : **Carnet → Add an entry**, écris, puis **Save**. Tant que **« Publier »** est décoché, c'est un brouillon : invisible sur le site et jamais envoyé aux abonnés. Coche-le quand le texte est prêt, puis **Save** : il est en ligne en 1 à 2 minutes, et part aux abonnés au prochain passage du service de newsletter.
+
+La configuration de cet espace est dans `.pages.yml`.
+
+## Newsletter
+
+Chaque texte publié est repris dans le flux `/newsletter/fr.xml` (et `/newsletter/en.xml` pour l'anglais). Le service d'envoi lit ce flux et envoie automatiquement un e-mail aux abonnés. Les brouillons n'y figurent jamais.
+Réglages (adresse du formulaire d'inscription, nom du service) : `_data/newsletter.yml`, ou **Newsletter (réglages)** dans l'espace d'écriture. Page RGPD : `confidentialite.md` / `en/privacy.md`.
+
 ## Structure du site (charte graphique)
 
 - **Accueil** : présentation, parcours en 3 étapes, deux façons de lire (réflexions / technique), derniers textes, « En clair », actualités, thèmes de recherche, contact.
 - **Actualités** (`actualites.html`, `en/news.html`) : toutes les actualités de `_data/actualites.yml`, classées par année.
 - **Carnet** (`blog.html`, `en/blog.html`, adresse `/blog/` conservée) : réflexions pro et perso, série La Minute Stat.
 - **Recherche** (`recherche.md`, `en/research.md`).
-- **À propos** (`a-propos.html`, `en/about.html`) : biographie, enseignement, contact. L'ancienne page Enseignement redirige ici.
+- **À propos** (`a-propos.md`, `en/about.md`) : biographie, enseignement, contact. L'ancienne page Enseignement redirige ici.
 
 Couleurs et typographie : en haut de `assets/css/style.css` (menthe #8dc899, bleu #1d6f84, bleu clair #eaf6fc, bleu nuit #1c3743, Montserrat hébergée dans `assets/fonts/`).
 
@@ -60,7 +74,9 @@ Chaque page existe en deux versions, reliées par le bouton **FR | EN** en haut 
 | Page | Français | Anglais |
 |---|---|---|
 | Accueil | `index.html` + `_includes/accueil.html` | `en/index.html` |
-| À propos (biographie) | `a-propos.html` | `en/about.html` |
+| À propos (biographie) | `a-propos.md` | `en/about.md` |
+| Publications | `_data/publications.yml` (commun) | idem, champs `text_en` / `note_en` |
+| Coordonnées | `_data/contact.yml` | idem |
 | Actualités (page) | `actualites.html` | `en/news.html` |
 | Recherche | `recherche.md` | `en/research.md` |
 | Carnet (introduction) | `blog.html` | `en/blog.html` |

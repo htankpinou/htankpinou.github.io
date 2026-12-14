@@ -41,6 +41,17 @@ fr:
   f_technique: Technique
   next_reads: À lire ensuite
   linkedin_follow: Suivre sur LinkedIn
+  nl_titre: Recevoir les nouveaux textes par e-mail
+  nl_texte: "Un e-mail à chaque nouveau texte, rien de plus. Désinscription en un clic."
+  nl_label: Votre adresse e-mail
+  nl_placeholder: prenom@exemple.fr
+  nl_bouton: S'abonner
+  nl_rgpd: "Votre adresse sert uniquement à vous envoyer mes textes. Elle n'est ni revendue ni partagée."
+  nl_rgpd_lien: En savoir plus
+  nl_bientot: "Merci ! L'inscription ouvre très bientôt."
+  nl_merci: "Merci ! Vérifiez votre boîte mail pour confirmer votre inscription."
+  privacy: Confidentialité
+  privacy_url: /confidentialite/
   rss_follow: S'abonner au flux RSS
   step: Étape
   series: Série
@@ -100,6 +111,17 @@ en:
   f_technique: Technical
   next_reads: Read next
   linkedin_follow: Follow on LinkedIn
+  nl_titre: Get new pieces by email
+  nl_texte: "One email per new piece, nothing more. Unsubscribe in one click."
+  nl_label: Your email address
+  nl_placeholder: name@example.com
+  nl_bouton: Subscribe
+  nl_rgpd: "Your address is only used to send you my writing. It is never sold or shared."
+  nl_rgpd_lien: Learn more
+  nl_bientot: "Thank you! Sign-up opens very soon."
+  nl_merci: "Thank you! Check your inbox to confirm your subscription."
+  privacy: Privacy
+  privacy_url: /en/privacy/
   rss_follow: Subscribe via RSS
   step: Step
   series: Series

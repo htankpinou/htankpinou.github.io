@@ -1,0 +1,217 @@
+# Espace d'écriture : https://app.pagescms.org (connexion avec ton compte GitHub)
+# Rien ne s'affiche sur le site, ni ne part aux abonnés, tant que « Publier » n'est pas coché.
+media:
+  input: assets/img/billets
+  output: /assets/img/billets
+
+content:
+  - name: billets
+    label: Carnet (textes en français)
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, published, niveau, date]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields: &champs
+      - { name: title, label: Titre, type: string, required: true }
+      - name: published
+        label: Publier (sur le site et dans la newsletter)
+        description: "Laisse décoché tant que le texte n'est pas finalisé. Décoché = brouillon invisible, jamais envoyé par e-mail."
+        type: boolean
+        default: false
+      - { name: date, label: Date de publication, type: date, required: true }
+      - name: niveau
+        label: Pour qui ?
+        type: select
+        default: accessible
+        options:
+          values:
+            - { value: accessible, label: "Réflexion (pour tout le monde)" }
+            - { value: technique, label: "Technique (curieux de méthode)" }
+      - name: serie
+        label: Série (facultatif)
+        type: select
+        options:
+          values:
+            - { value: "La Minute Stat", label: "La Minute Stat" }
+      - { name: description, label: "Résumé en une phrase (affiché sur les cartes et dans l'e-mail)", type: text }
+      - { name: tags, label: Étiquettes, type: string, list: true }
+      - { name: featured, label: "À la une sur l'accueil", type: boolean, default: false }
+      - { name: math, label: "Contient des équations", type: boolean, default: false }
+      - { name: ref, label: "Lien avec la traduction (même mot dans les deux versions, facultatif)", type: string }
+      - { name: body, label: Texte, type: rich-text }
+
+  - name: billets-en
+    label: Notebook (English posts)
+    type: collection
+    path: _posts/en
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, published, niveau, date]
+      primary: title
+      default: { sort: date, order: desc }
+    fields: *champs
+
+  - name: actualites
+    label: Actualités
+    type: file
+    path: _data/actualites.yml
+    format: yaml
+    list: true
+    fields:
+      - { name: date, label: "Date (texte libre, ex. Juin 2026)", type: string, required: true }
+      - { name: date_en, label: "Date en anglais", type: string }
+      - { name: annee, label: "Année (pour le classement)", type: number }
+      - name: type
+        label: Type
+        type: select
+        options:
+          values: [publication, communication, evenement, distinction, enseignement, autre]
+      - { name: texte, label: "Texte (français)", type: text, required: true }
+      - { name: text_en, label: "Texte (anglais)", type: text }
+      - { name: lien, label: "Lien (facultatif)", type: string }
+      - { name: brouillon, label: "Brouillon (caché du site)", type: boolean, default: false }
+
+  - name: publications
+    label: Publications et communications
+    type: file
+    path: _data/publications.yml
+    format: yaml
+    fields:
+      - name: articles
+        label: Articles publiés
+        type: object
+        list: true
+        fields:
+          - { name: citation, label: "Référence (**gras** pour ton nom, *italique* pour la revue)", type: text, required: true }
+          - { name: doi, label: "DOI (ex. 10.1186/...)", type: string }
+          - { name: note_en, label: "Précision pour la page anglaise (facultatif)", type: string }
+      - name: communications
+        label: Communications et prix
+        type: object
+        list: true
+        fields:
+          - { name: texte, label: Texte (français), type: text, required: true }
+          - { name: text_en, label: Texte (anglais), type: text }
+
+  - name: page-apropos
+    label: "Page : À propos (FR)"
+    type: file
+    path: a-propos.md
+    fields: &page
+      - { name: title, label: "Titre (menu et onglet)", type: string, required: true }
+      - { name: titre, label: "Grand titre (À propos uniquement)", type: string }
+      - { name: organisation, label: "Texte sous la photo (À propos uniquement)", type: text }
+      - { name: enseignement, label: "Enseignement (À propos uniquement)", type: string, list: true }
+      - { name: layout, type: string, hidden: true }
+      - { name: permalink, type: string, hidden: true }
+      - { name: lang, type: string, hidden: true }
+      - { name: ref, type: string, hidden: true }
+      - { name: body, label: Texte, type: rich-text }
+
+  - name: page-recherche
+    label: "Page : Recherche (FR)"
+    type: file
+    path: recherche.md
+    fields: *page
+
+  - name: page-confidentialite
+    label: "Page : Confidentialité (FR)"
+    type: file
+    path: confidentialite.md
+    fields: *page
+
+  - name: page-about
+    label: "Page : About (EN)"
+    type: file
+    path: en/about.md
+    fields: *page
+
+  - name: page-research
+    label: "Page : Research (EN)"
+    type: file
+    path: en/research.md
+    fields: *page
+
+  - name: page-privacy
+    label: "Page : Privacy (EN)"
+    type: file
+    path: en/privacy.md
+    fields: *page
+
+  - name: accueil
+    label: Textes de l'accueil
+    type: file
+    path: _data/accueil.yml
+    format: yaml
+    fields:
+      - name: fr
+        label: Français
+        type: object
+        fields: &accueil
+          - { name: bonjour, label: "Grand titre", type: string }
+          - { name: lead, label: "Présentation", type: text }
+          - { name: sous_lead, label: "Phrase sous la présentation", type: text }
+          - { name: cta_lire, label: "Bouton 1", type: string }
+          - { name: cta_parcours, label: "Bouton 2", type: string }
+          - { name: parcours_titre, label: "Parcours : titre", type: string }
+          - { name: parcours_intro, label: "Parcours : sous-titre", type: string }
+          - name: etapes
+            label: "Parcours : étapes"
+            type: object
+            list: { min: 3, max: 3 }
+            fields:
+              - { name: titre, label: Titre, type: string }
+              - { name: texte, label: Texte, type: text }
+          - { name: portes_titre, label: "Deux façons de lire : titre", type: string }
+          - name: portes
+            label: "Deux façons de lire : portes"
+            type: object
+            list: { min: 2, max: 2 }
+            fields:
+              - { name: cle, type: string, hidden: true }
+              - { name: titre, label: Titre, type: string }
+              - { name: texte, label: Texte, type: text }
+              - { name: lien, label: Lien, type: string }
+          - { name: enclair_titre, label: "En clair : titre", type: string }
+          - { name: enclair_intro, label: "En clair : sous-titre", type: string }
+          - name: questions
+            label: "En clair : questions"
+            type: object
+            list: true
+            fields:
+              - { name: q, label: Question, type: string }
+              - { name: r, label: Réponse, type: text }
+          - { name: suivre_titre, label: "Bandeau contact : titre", type: string }
+          - { name: suivre_texte, label: "Bandeau contact : texte", type: text }
+      - name: en
+        label: English
+        type: object
+        fields: *accueil
+
+  - name: contact
+    label: Coordonnées
+    type: file
+    path: _data/contact.yml
+    format: yaml
+    fields:
+      - { name: email, label: E-mail, type: string }
+      - { name: linkedin, label: "LinkedIn (identifiant après linkedin.com/in/)", type: string }
+      - { name: github, label: "GitHub (identifiant)", type: string }
+      - { name: orcid, label: "ORCID (facultatif)", type: string }
+      - { name: scholar, label: "Google Scholar (identifiant, facultatif)", type: string }
+
+  - name: newsletter
+    label: Newsletter (réglages)
+    type: file
+    path: _data/newsletter.yml
+    format: yaml
+    fields:
+      - { name: actif, label: "Afficher le formulaire d'inscription", type: boolean }
+      - { name: service, label: "Service d'envoi (ex. Brevo)", type: string }
+      - { name: service_lieu, label: "Lieu d'hébergement des données", type: string }
+      - { name: formulaire, label: "Adresse du formulaire (fournie par le service)", type: string }
+      - { name: champ_email, label: "Nom du champ e-mail", type: string }

@@ -1,5 +1,6 @@
 ---
 title: Le titre de ta réflexion
+published: false             # true quand le texte est finalisé : il apparaît sur le site ET part aux abonnés
 niveau: accessible           # accessible (réflexion pour tous) ou technique
 serie:                       # facultatif, ex. : La Minute Stat
 description:                 # facultatif : une phrase de résumé (sinon, le premier paragraphe)

@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: 'fr' %}
+{% assign t = site.data.i18n[lang] %}
+{% assign c = site.data.contact %}
+<div class="wrap page">
+  <div class="apropos">
+    <aside class="carte-id">
+      <img src="{{ '/assets/img/photo.jpg' | relative_url }}" alt="" width="440" height="583">
+      <div class="carte-id__corps">
+        <p class="carte-id__nom">Harold Tankpinou Zoumenou</p>
+        <p class="carte-id__role">{{ t.role }}</p>
+        <p class="carte-id__org">{{ page.organisation | newline_to_br }}</p>
+        <ul class="carte-id__liens">
+          {% if c.email %}<li><a href="mailto:{{ c.email }}">{{ c.email }}</a></li>{% endif %}
+          <li>{% if c.linkedin %}<a href="https://www.linkedin.com/in/{{ c.linkedin }}">LinkedIn</a>{% endif %}{% if c.github %} · <a href="https://github.com/{{ c.github }}">GitHub</a>{% endif %}</li>
+        </ul>
+      </div>
+    </aside>
+    <div class="prose">
+      <p class="surtitre surtitre--bleu">{{ t.about }}</p>
+      <h1>{{ page.titre | default: page.title }}</h1>
+      {{ content }}
+      {% if page.enseignement.size > 0 %}
+      <h2>{% if lang == 'en' %}Teaching{% else %}Enseignement{% endif %}</h2>
+      <ul>{% for e in page.enseignement %}<li>{{ e | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+  </div>
+</div>

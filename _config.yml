@@ -38,4 +38,4 @@ plugins:
   - jekyll-seo-tag
 feed:
   path: feed.xml
-exclude: [README.md, Gemfile, Gemfile.lock, vendor]
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, .pages.yml]
