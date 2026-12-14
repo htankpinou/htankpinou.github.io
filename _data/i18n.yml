@@ -41,6 +41,7 @@ fr:
   f_technique: Technique
   next_reads: À lire ensuite
   linkedin_follow: Suivre sur LinkedIn
+  suivre_sans_nl: "Je publie les nouveaux textes au fil de l'eau. Pour ne rien manquer, suivez-moi sur LinkedIn ou abonnez-vous au flux RSS."
   nl_titre: Recevoir les nouveaux textes par e-mail
   nl_texte: "Un e-mail à chaque nouveau texte, rien de plus. Désinscription en un clic."
   nl_label: Votre adresse e-mail
@@ -111,6 +112,7 @@ en:
   f_technique: Technical
   next_reads: Read next
   linkedin_follow: Follow on LinkedIn
+  suivre_sans_nl: "I publish new pieces as they come. To miss none, follow me on LinkedIn or subscribe to the RSS feed."
   nl_titre: Get new pieces by email
   nl_texte: "One email per new piece, nothing more. Unsubscribe in one click."
   nl_label: Your email address

@@ -1,11 +1,15 @@
-{% assign lang = page.lang | default: 'fr' %}{% assign t = site.data.i18n[lang] %}{% assign a = site.data.accueil[lang] %}
+{% assign nl = site.data.newsletter %}{% assign lang = page.lang | default: 'fr' %}{% assign t = site.data.i18n[lang] %}{% assign a = site.data.accueil[lang] %}
 <section class="suivre" id="newsletter">
   <div class="wrap suivre__in">
     <div class="suivre__texte">
-      <h2>{{ t.nl_titre | replace: 'e-mail', '<span class="nw">e-mail</span>' }}</h2>
-      <p>{{ a.suivre_texte | replace: ' :', ' :' | replace: ' ?', ' ?' }}</p>
-      <p class="suivre__autres">{% if site.data.contact.linkedin %}<a href="https://www.linkedin.com/in/{{ site.data.contact.linkedin }}">{{ t.linkedin_follow }}</a> · {% endif %}<a href="{{ '/feed.xml' | relative_url }}">{{ t.rss_follow }}</a></p>
+      <h2>{% if nl.actif %}{{ t.nl_titre | replace: 'e-mail', '<span class="nw">e-mail</span>' }}{% else %}{{ a.suivre_titre | replace: ' ?', ' ?' }}{% endif %}</h2>
+      <p>{% if nl.actif %}{{ a.suivre_texte | replace: ' :', ' :' | replace: ' ?', ' ?' }}{% else %}{{ t.suivre_sans_nl | replace: ' :', ' :' }}{% endif %}</p>
+      {% if nl.actif %}<p class="suivre__autres">{% if site.data.contact.linkedin %}<a href="https://www.linkedin.com/in/{{ site.data.contact.linkedin }}">{{ t.linkedin_follow }}</a> · {% endif %}<a href="{{ '/feed.xml' | relative_url }}">{{ t.rss_follow }}</a></p>{% endif %}
     </div>
-    {% include newsletter.html id=include.id %}
+    {% if nl.actif %}{% include newsletter.html id=include.id %}{% else %}
+    <p class="suivre__actions">
+      {% if site.data.contact.linkedin %}<a class="btn btn--nuit" href="https://www.linkedin.com/in/{{ site.data.contact.linkedin }}">{{ t.linkedin_follow }}</a>{% endif %}
+      <a class="btn btn--contour-nuit" href="{{ '/feed.xml' | relative_url }}">{{ t.rss_follow }}</a>
+    </p>{% endif %}
   </div>
 </section>

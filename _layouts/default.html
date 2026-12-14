@@ -83,7 +83,7 @@
         <li><a href="{{ '/feed.xml' | relative_url }}">{{ t.rss }}</a></li>
       </ul>
     </div>
-    <div class="wrap pied__bas">© {{ site.time | date: '%Y' }} Harold Tankpinou Zoumenou · <a href="{{ t.privacy_url | relative_url }}">{{ t.privacy }}</a> · {{ t.updated }} {{ site.time | date: t.date_format }}</div>
+    <div class="wrap pied__bas">© {{ site.time | date: '%Y' }} Harold Tankpinou Zoumenou · {% if site.data.newsletter.actif %}<a href="{{ t.privacy_url | relative_url }}">{{ t.privacy }}</a> · {% endif %}{{ t.updated }} {{ site.time | date: t.date_format }}</div>
   </footer>
   <script>
     document.querySelectorAll('form.nl').forEach(function (f) {
