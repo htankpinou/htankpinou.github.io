@@ -1,0 +1,9 @@
+{% comment %} Une actualité. include.n = l'entrée, include.t = textes de l'interface {% endcomment %}
+{% assign n = include.n %}{% assign t = include.t %}
+{% if include.lang == 'en' %}{% assign d = n.date_en | default: n.date %}{% assign x = n.text_en | default: n.texte %}{% else %}{% assign d = n.date %}{% assign x = n.texte %}{% endif %}
+{% assign ty = n.type | default: 'autre' %}
+<article class="actu">
+  <p class="actu__meta"><span class="chip chip--{{ ty }}">{{ t.types[ty] }}</span> <span class="actu__date">{{ d }}</span></p>
+  <p class="actu__texte">{{ x | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  {% if n.lien %}<p class="actu__lien"><a href="{{ n.lien }}">{% if ty == 'publication' %}{% if include.lang == 'en' %}Read the paper{% else %}Lire l'article{% endif %}{% else %}{% if include.lang == 'en' %}Learn more{% else %}En savoir plus{% endif %}{% endif %}<span aria-hidden="true"> →</span></a></p>{% endif %}
+</article>

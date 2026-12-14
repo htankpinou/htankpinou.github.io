@@ -1,0 +1,2 @@
+{% comment %} Motif de barres verticales de la charte (comme sur la carte de visite) {% endcomment %}
+<div class="barres {{ include.class }}" aria-hidden="true">{% for i in (1..96) %}{% assign h = i | times: 37 | modulo: 11 | plus: 2 %}{% assign m = i | modulo: 7 %}{% if m == 0 %}{% assign h = h | plus: 8 %}{% endif %}<span style="--h:{{ h }}"></span>{% endfor %}</div>

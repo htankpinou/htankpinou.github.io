@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: page
 title: Research
 permalink: /en/research/
 lang: en

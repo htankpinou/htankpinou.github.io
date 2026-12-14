@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: page
 title: Recherche
 permalink: /recherche/
 lang: fr

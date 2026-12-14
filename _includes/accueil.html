@@ -1,28 +1,76 @@
-{% comment %} Partie automatique de l'accueil : billet à lire, derniers billets, actualités {% endcomment %}
+{% comment %} Page d'accueil, commune au français et à l'anglais {% endcomment %}
 {% assign lang = page.lang | default: 'fr' %}
 {% assign t = site.data.i18n[lang] %}
 {% assign billets = site.posts | where: "lang", lang %}
-{% assign une = billets | where: "featured", true | first %}
-{% if une %}
-<h2>{{ t.to_read }}</h2>
-<p><a href="{{ une.url | relative_url }}"><b>{{ une.title }}</b></a> <span class="date">({{ une.date | date: t.date_format }})</span>. {{ une.excerpt | strip_html | truncatewords: 40 }} [<a href="{{ une.url | relative_url }}">{{ t.read }}</a>]</p>
-{% endif %}
+{% assign actus = site.data.actualites | where_exp: "n", "n.brouillon != true" %}
 
-{% assign recents = billets | where_exp: "p", "p.url != une.url" %}
-{% if recents.size > 0 %}
-<h2>{{ t.latest_posts }}</h2>
-<ul class="billets">
-  {% for post in recents limit: 3 %}
-  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <span class="date">— {{ post.date | date: t.date_format }}</span></li>
-  {% endfor %}
-</ul>
-<p><a href="{{ t.blog_url | relative_url }}">{{ t.all_posts }}</a></p>
-{% endif %}
+<section class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__texte">
+      <p class="surtitre">{{ t.roles }}</p>
+      <h1 class="hero__titre">Harold Tankpinou Zoumenou</h1>
+      <p class="hero__lead">{{ t.hero_lead }}</p>
+      <p class="hero__actions">
+        <a class="btn btn--menthe" href="{{ t.about_url | relative_url }}">{{ t.cta_about }}</a>
+        <a class="btn btn--contour" href="{{ t.research_url | relative_url }}">{{ t.cta_research }}</a>
+      </p>
+    </div>
+    <figure class="hero__photo">
+      <img src="{{ '/assets/img/photo.jpg' | relative_url }}" alt="{% if lang == 'en' %}Portrait of{% else %}Portrait de{% endif %} Harold Tankpinou Zoumenou" width="440" height="583">
+    </figure>
+  </div>
+  {% include barres.html %}
+</section>
 
-<h2>{{ t.news }}</h2>
-<ul class="news">
-  {% for n in site.data.actualites limit: 6 %}
-  {% if lang == 'en' %}{% assign d = n.date_en | default: n.date %}{% assign x = n.text_en | default: n.texte %}{% else %}{% assign d = n.date %}{% assign x = n.texte %}{% endif %}
-  <li><span class="date">{{ d }}</span> {{ x | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if n.lien %} [<a href="{{ n.lien }}">{{ t.link }}</a>]{% endif %}</li>
-  {% endfor %}
-</ul>
+<section class="section">
+  <div class="wrap">
+    <header class="section__tete">
+      <h2>{{ t.latest_news }}</h2>
+      <a class="lien-fleche" href="{{ t.news_url | relative_url }}">{{ t.all_news }}<span aria-hidden="true"> →</span></a>
+    </header>
+    {% if actus.size > 0 %}
+    <div class="grille grille--3">
+      {% for n in actus limit: 3 %}{% include actu.html n=n t=t lang=lang %}{% endfor %}
+    </div>
+    {% else %}<p class="vide">{{ t.no_news }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="section section--bleu">
+  <div class="wrap">
+    <header class="section__tete">
+      <div>
+        <h2>{{ t.from_notebook }}</h2>
+        <p class="section__intro">{{ t.notebook_intro }}</p>
+      </div>
+      {% if billets.size > 0 %}<a class="lien-fleche" href="{{ t.notebook_url | relative_url }}">{{ t.all_posts }}<span aria-hidden="true"> →</span></a>{% endif %}
+    </header>
+    {% if billets.size > 0 %}
+    {% assign une = billets | where: "featured", true | first %}
+    {% if une %}{% assign autres = billets | where_exp: "p", "p.url != une.url" %}{% assign reste = 2 %}{% else %}{% assign autres = billets %}{% assign reste = 3 %}{% endif %}
+    <div class="grille grille--3">
+      {% if une %}{% include carte-billet.html post=une t=t une=true %}{% endif %}
+      {% for post in autres limit: reste %}{% include carte-billet.html post=post t=t %}{% endfor %}
+    </div>
+    {% else %}
+    <div class="vide vide--carte">
+      {% include monogramme.html class="vide__mono" %}
+      <div>
+        <h3>{{ t.soon_title }}</h3>
+        <p>{{ t.soon }}</p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap recherche-teaser">
+    <div>
+      <h2>{{ t.research_themes }}</h2>
+      <p>{{ t.research_intro }}</p>
+      <a class="lien-fleche" href="{{ t.research_url | relative_url }}">{{ t.cta_research }}<span aria-hidden="true"> →</span></a>
+    </div>
+    <ul class="themes">{% for th in t.themes %}<li>{{ th }}</li>{% endfor %}</ul>
+  </div>
+</section>

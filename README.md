@@ -2,6 +2,29 @@
 
 Site Jekyll publié automatiquement par GitHub Pages à chaque modification. Tout se fait depuis le navigateur, sans rien installer.
 
+## Structure du site (charte graphique)
+
+- **Accueil** : bandeau bleu nuit, 3 dernières actualités, 3 derniers textes du carnet, thèmes de recherche.
+- **Actualités** (`actualites.html`, `en/news.html`) : toutes les actualités de `_data/actualites.yml`, classées par année.
+- **Carnet** (`blog.html`, `en/blog.html`, adresse `/blog/` conservée) : réflexions pro et perso, série La Minute Stat.
+- **Recherche** (`recherche.md`, `en/research.md`).
+- **À propos** (`a-propos.html`, `en/about.html`) : biographie, enseignement, contact. L'ancienne page Enseignement redirige ici.
+
+Couleurs et typographie : en haut de `assets/css/style.css` (menthe #8dc899, bleu #1d6f84, bleu clair #eaf6fc, bleu nuit #1c3743, Montserrat hébergée dans `assets/fonts/`).
+
+## Ne publier que le finalisé
+
+- **Billet** : tant qu'il n'est pas prêt, laisse-le dans `_drafts/` (ou mets `published: false` dans son en-tête).
+- **Actualité** : ajoute `brouillon: true` à la ligne ; elle reste cachée.
+
+## Champs d'un billet
+
+`rubrique: pro` ou `perso`, `serie: La Minute Stat` (facultatif), `description:` (résumé facultatif). Le carnet propose des filtres Pro, Perso, séries et étiquettes.
+
+## Champs d'une actualité
+
+`type:` publication, communication, evenement, distinction, enseignement ou autre (affiché en pastille) ; `annee:` pour le classement par année.
+
 ## Écrire un billet de blog
 
 1. Sur GitHub, ouvre le dossier `_drafts/` et copie le contenu de `MODELE.md`.
@@ -34,10 +57,11 @@ Chaque page existe en deux versions, reliées par le bouton **FR | EN** en haut 
 
 | Page | Français | Anglais |
 |---|---|---|
-| Accueil (biographie) | `index.html` | `en/index.html` |
+| Accueil | `index.html` + `_includes/accueil.html` | `en/index.html` |
+| À propos (biographie) | `a-propos.html` | `en/about.html` |
+| Actualités (page) | `actualites.html` | `en/news.html` |
 | Recherche | `recherche.md` | `en/research.md` |
-| Enseignement | `enseignement.md` | `en/teaching.md` |
-| Blog (introduction) | `blog.html` | `en/blog.html` |
+| Carnet (introduction) | `blog.html` | `en/blog.html` |
 | Actualités | `_data/actualites.yml` : champs `date` / `texte` | mêmes lignes : `date_en` / `text_en` |
 | Menus et boutons | `_data/i18n.yml` (partie `fr`) | `_data/i18n.yml` (partie `en`) |
 

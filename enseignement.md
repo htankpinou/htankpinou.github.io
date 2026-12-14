@@ -1,11 +1,8 @@
 ---
-layout: default
+layout: redirection
 title: Enseignement
 permalink: /enseignement/
 lang: fr
-ref: teaching
+vers: /a-propos/
+sitemap: false
 ---
-
-# Enseignement
-
-- **Épidémiologie clinique et santé publique** — travaux dirigés, Université Paris Cité.

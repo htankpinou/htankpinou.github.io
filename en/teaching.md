@@ -1,11 +1,8 @@
 ---
-layout: default
+layout: redirection
 title: Teaching
 permalink: /en/teaching/
 lang: en
-ref: teaching
+vers: /en/about/
+sitemap: false
 ---
-
-# Teaching
-
-- **Clinical epidemiology and public health**: tutorials (travaux dirigés), Université Paris Cité.

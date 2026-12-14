@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -300 1584 1584">
-  <rect x="-80" y="-300" width="1584" height="1584" rx="260" fill="#113943"/>
-  <g fill="#fff"><rect x="0" y="0" width="469" height="226"/><rect x="134" y="278" width="212" height="705"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-180 -300 1584 1584">
+  <rect x="-180" y="-300" width="1584" height="1584" rx="300" fill="#1c3743"/>
+  <g fill="#8dc899"><rect x="0" y="0" width="469" height="226"/><rect x="134" y="278" width="212" height="705"/>
   <rect x="478" y="376" width="212" height="607"/><rect x="752" y="586" width="212" height="213"/>
-  <rect x="1012" y="0" width="212" height="983"/><rect x="1351" y="0" width="73" height="983"/></g>
+  <rect x="1012" y="0" width="212" height="983"/></g>
 </svg>

@@ -1,0 +1,6 @@
+{% comment %} Logo principal : monogramme TH + filet + « TANKPINOU Harold ». include.variant = clair (fond clair) ou sombre (fond bleu nuit) {% endcomment %}
+<span class="logo logo--{{ include.variant | default: 'clair' }}">
+  {% include monogramme.html class="logo__mono" %}
+  <span class="logo__sep" aria-hidden="true"></span>
+  <span class="logo__word"><span class="logo__l1">Tankpinou</span><span class="logo__l2">Harold</span></span>
+</span>

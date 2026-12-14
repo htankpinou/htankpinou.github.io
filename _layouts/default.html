@@ -10,10 +10,12 @@
   {% unless twin %}{% assign twin = site.posts | where: "ref", page.ref | where: "lang", other | first %}{% endunless %}
 {% endif %}
 {% if twin %}{% assign twin_url = twin.url %}{% else %}{% assign twin_url = t_other.home_url %}{% endif %}
+{% assign p = page.url %}
 <html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c3743">
   {% seo %}
   {% feed_meta %}
   {% if twin %}
@@ -21,36 +23,66 @@
   <link rel="alternate" hreflang="{{ other }}" href="{{ twin.url | absolute_url }}">
   {% endif %}
   <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/montserrat-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/montserrat-latin-800-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% if page.math %}
   <script>window.MathJax = { tex: { inlineMath: [['\\(','\\)']] } };</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   {% endif %}
 </head>
-<body>
-  <header class="topbar">
-    <div class="wrap">
-      <a class="name" href="{{ t.home_url | relative_url }}">
-        <svg class="mark" viewBox="0 0 1424 983" aria-hidden="true"><rect x="0" y="0" width="469" height="226"/><rect x="134" y="278" width="212" height="705"/><rect x="478" y="376" width="212" height="607"/><rect x="752" y="586" width="212" height="213"/><rect x="1012" y="0" width="212" height="983"/><rect x="1351" y="0" width="73" height="983"/></svg>
-        Harold Tankpinou Zoumenou
-      </a>
-      <nav>
-        {% assign p = page.url %}
-        <a href="{{ t.home_url | relative_url }}" {% if p == t.home_url %}class="on"{% endif %}>{{ t.home }}</a>
-        <a href="{{ t.research_url | relative_url }}" {% if p contains t.research_url %}class="on"{% endif %}>{{ t.research }}</a>
-        <a href="{{ t.blog_url | relative_url }}" {% if page.ref == 'blog' or page.layout == 'post' %}class="on"{% endif %}>{{ t.blog }}</a>
-        <a href="{{ t.teaching_url | relative_url }}" {% if p contains t.teaching_url %}class="on"{% endif %}>{{ t.teaching }}</a>
-        <a class="lang" href="{{ twin_url | relative_url }}" hreflang="{{ other }}" lang="{{ other }}" title="{{ t.switch_label }}">{{ t.switch_short }}</a>
-      </nav>
+<body class="{{ page.body_class }}">
+  <a class="skip" href="#contenu">{{ t.skip }}</a>
+  <header class="entete">
+    <div class="wrap entete__in">
+      <a class="entete__logo" href="{{ t.home_url | relative_url }}" aria-label="Harold Tankpinou Zoumenou, {{ t.home | downcase }}">{% include logo.html variant="clair" %}</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" hidden><span class="menu-btn__ico" aria-hidden="true"></span>{{ t.menu }}</button>
+        <nav class="nav" id="nav" aria-label="{{ t.menu }}">
+          <a href="{{ t.news_url | relative_url }}" {% if p contains t.news_url %}aria-current="page"{% endif %}>{{ t.news }}</a>
+          <a href="{{ t.notebook_url | relative_url }}" {% if page.ref == 'blog' or page.layout == 'post' %}aria-current="page"{% endif %}>{{ t.notebook }}</a>
+          <a href="{{ t.research_url | relative_url }}" {% if p contains t.research_url %}aria-current="page"{% endif %}>{{ t.research }}</a>
+          <a href="{{ t.about_url | relative_url }}" {% if p contains t.about_url %}aria-current="page"{% endif %}>{{ t.about }}</a>
+          <a class="nav__lang" href="{{ twin_url | relative_url }}" hreflang="{{ other }}" lang="{{ other }}" title="{{ t.switch_label }}"><span aria-hidden="true">{{ t.switch_short }}</span><span class="sr">{{ t.switch_label }}</span></a>
+        </nav>
+      <script>
+        (function () {
+          var b = document.querySelector('.menu-btn'), n = document.getElementById('nav');
+          b.hidden = false; document.documentElement.classList.add('js');
+          b.addEventListener('click', function () {
+            var o = b.getAttribute('aria-expanded') === 'true';
+            b.setAttribute('aria-expanded', String(!o)); n.classList.toggle('nav--ouvert', !o);
+          });
+        })();
+      </script>
     </div>
   </header>
 
-  <main class="wrap">
+  <main id="contenu">
     {{ content }}
   </main>
 
-  <footer class="wrap">
-    <a href="{{ '/feed.xml' | relative_url }}">{{ t.rss }}</a> · {{ t.updated }} {{ site.time | date: t.date_format }}
+  <footer class="pied">
+    {% include barres.html class="barres--pied" %}
+    <div class="wrap pied__in">
+      <div class="pied__marque">
+        {% include logo.html variant="sombre" %}
+        <p>{{ t.roles }}</p>
+      </div>
+      <nav class="pied__nav" aria-label="{{ t.menu }}">
+        <a href="{{ t.news_url | relative_url }}">{{ t.news }}</a>
+        <a href="{{ t.notebook_url | relative_url }}">{{ t.notebook }}</a>
+        <a href="{{ t.research_url | relative_url }}">{{ t.research }}</a>
+        <a href="{{ t.about_url | relative_url }}">{{ t.about }}</a>
+      </nav>
+      <ul class="pied__liens">
+        {% if site.email %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+        {% if site.linkedin %}<li><a href="https://www.linkedin.com/in/{{ site.linkedin }}">LinkedIn</a></li>{% endif %}
+        {% if site.github %}<li><a href="https://github.com/{{ site.github }}">GitHub</a></li>{% endif %}
+        {% if site.orcid != "" %}<li><a href="https://orcid.org/{{ site.orcid }}">ORCID</a></li>{% endif %}
+        <li><a href="{{ '/feed.xml' | relative_url }}">{{ t.rss }}</a></li>
+      </ul>
+    </div>
+    <div class="wrap pied__bas">© {{ site.time | date: '%Y' }} Harold Tankpinou Zoumenou · {{ t.updated }} {{ site.time | date: t.date_format }}</div>
   </footer>
 </body>
 </html>

@@ -1,51 +1,107 @@
 # Textes de l'interface, en français et en anglais.
 fr:
   home: Accueil
-  research: Recherche
-  blog: Blog
-  teaching: Enseignement
-  home_url: /
-  research_url: /recherche/
-  blog_url: /blog/
-  teaching_url: /enseignement/
-  role: Médecin épidémiologiste
-  to_read: À lire
-  read: lire
-  latest_posts: Derniers billets
-  all_posts: Tous les billets →
   news: Actualités
-  link: lien
-  all: Tout
-  soon: Premier billet bientôt.
+  notebook: Carnet
+  research: Recherche
+  about: À propos
+  home_url: /
+  news_url: /actualites/
+  notebook_url: /blog/
+  research_url: /recherche/
+  about_url: /a-propos/
+  menu: Menu
+  skip: Aller au contenu
+  role: Médecin épidémiologiste
+  roles: Épidémiologiste · Biostatisticien · Santé publique
+  hero_lead: "Données de santé, inférence causale et parcours de soins, entre la France et l'Afrique de l'Ouest."
+  cta_about: Découvrir mon parcours
+  cta_research: Voir mes travaux
+  latest_news: Dernières actualités
+  all_news: Toutes les actualités
+  from_notebook: Dans le carnet
+  notebook_intro: Réflexions professionnelles et personnelles, et la série La Minute Stat.
+  all_posts: Tout le carnet
+  featured: À la une
+  read: Lire
+  research_themes: Thèmes de recherche
+  research_intro: "Ma thèse porte sur les parcours de soins des patients atteints d'un cancer bronchopulmonaire, et sur ce que change leur passage en réanimation."
+  themes: ["Inférence causale", "Émulation d'essais cibles", "Parcours de soins", "Entrepôts de données hospitaliers", "OMOP-CDM", "Santé publique en Afrique de l'Ouest"]
+  soon_title: Le carnet ouvre bientôt
+  soon: "Les premiers textes arrivent : des réflexions sur l'épidémiologie, les données de santé et le métier de chercheur, et des notes plus personnelles."
+  no_news: Aucune actualité pour le moment.
   min_read: min de lecture
   share: Partager
-  rss: Flux RSS du blog
-  updated: "Dernière mise à jour :"
+  rss: Flux RSS
+  contact: Contact
+  all: Tout
+  pro: Pro
+  perso: Perso
+  series: Série
+  previous: Précédent
+  next: Suivant
+  back_notebook: Retour au carnet
+  updated: "Mise à jour :"
   date_format: "%d/%m/%Y"
-  switch_label: English
+  switch_label: English version
   switch_short: EN
+  types:
+    publication: Publication
+    communication: Communication
+    evenement: Événement
+    distinction: Distinction
+    enseignement: Enseignement
+    autre: Actualité
 en:
   home: Home
-  research: Research
-  blog: Blog
-  teaching: Teaching
-  home_url: /en/
-  research_url: /en/research/
-  blog_url: /en/blog/
-  teaching_url: /en/teaching/
-  role: Physician epidemiologist
-  to_read: Featured
-  read: read
-  latest_posts: Latest posts
-  all_posts: All posts →
   news: News
-  link: link
-  all: All
-  soon: First post coming soon.
+  notebook: Notebook
+  research: Research
+  about: About
+  home_url: /en/
+  news_url: /en/news/
+  notebook_url: /en/blog/
+  research_url: /en/research/
+  about_url: /en/about/
+  menu: Menu
+  skip: Skip to content
+  role: Physician epidemiologist
+  roles: Epidemiologist · Biostatistician · Public health
+  hero_lead: "Health data, causal inference and care pathways, between France and West Africa."
+  cta_about: About me
+  cta_research: See my research
+  latest_news: Latest news
+  all_news: All news
+  from_notebook: From the notebook
+  notebook_intro: Professional and personal thoughts, and the La Minute Stat series.
+  all_posts: Whole notebook
+  featured: Featured
+  read: Read
+  research_themes: Research themes
+  research_intro: "My PhD looks at the care pathways of patients with lung cancer, and at what an intensive care admission changes for them."
+  themes: ["Causal inference", "Target trial emulation", "Care pathways", "Hospital data warehouses", "OMOP-CDM", "Public health in West Africa"]
+  soon_title: The notebook opens soon
+  soon: "First pieces are on their way: thoughts on epidemiology, health data and research life, plus a few more personal notes."
+  no_news: No news yet.
   min_read: min read
   share: Share
-  rss: Blog RSS feed
-  updated: "Last updated:"
+  rss: RSS feed
+  contact: Contact
+  all: All
+  pro: Work
+  perso: Personal
+  series: Series
+  previous: Previous
+  next: Next
+  back_notebook: Back to the notebook
+  updated: "Updated:"
   date_format: "%b %-d, %Y"
-  switch_label: Français
+  switch_label: Version française
   switch_short: FR
+  types:
+    publication: Paper
+    communication: Talk
+    evenement: Event
+    distinction: Award
+    enseignement: Teaching
+    autre: News

@@ -1,41 +1,41 @@
 {% assign lang = page.lang | default: 'fr' %}
 {% assign t = site.data.i18n[lang] %}
 {% assign billets = site.posts | where: "lang", lang %}
+<div class="wrap page">
+  <header class="page__tete">
+    <h1>{{ page.titre }}</h1>
+    <p class="page__intro">{{ page.intro }} <a href="{{ '/feed.xml' | relative_url }}">{{ t.rss }}</a></p>
+  </header>
 {% if billets.size == 0 %}
-<p><i>{{ t.soon }}</i></p>
-{% else %}
-{% assign tags = billets | map: 'tags' | join: ',' | split: ',' | uniq | sort %}
-{% if tags.size > 0 %}
-<p class="filtres">
-  <button class="on" data-tag="">{{ t.all }}</button>
-  {% for tg in tags %}<button data-tag="{{ tg | slugify }}">{{ tg }}</button>{% endfor %}
-</p>
-{% endif %}
-{% for post in billets %}
-  {% assign y = post.date | date: '%Y' %}
-  {% if y != annee %}{% assign annee = y %}<h2 class="annee">{{ y }}</h2>{% endif %}
-  {% capture slugs %}{% for tg in post.tags %}{{ tg | slugify }} {% endfor %}{% endcapture %}
-  <div class="billet" data-tags="{{ slugs | strip }}">
-    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-    <p class="date">{{ post.date | date: t.date_format }}{% if post.tags.size > 0 %} · {{ post.tags | join: ', ' }}{% endif %}</p>
-    <p>{{ post.excerpt | strip_html | truncatewords: 40 }}</p>
+  <div class="vide vide--carte">
+    {% include monogramme.html class="vide__mono" %}
+    <div><h2>{{ t.soon_title }}</h2><p>{{ t.soon }}</p></div>
   </div>
-{% endfor %}
+{% else %}
+  {% assign series = billets | map: 'serie' | compact | uniq | sort %}
+  {% assign tags = billets | map: 'tags' | join: ',' | split: ',' | uniq | sort %}
+  {% assign rubriques = billets | map: 'rubrique' | compact | uniq %}
+  <div class="filtres" role="group" aria-label="Filtres">
+    <button type="button" aria-pressed="true" data-tag="">{{ t.all }}</button>
+    {% if rubriques contains 'pro' %}<button type="button" aria-pressed="false" data-tag="pro">{{ t.pro }}</button>{% endif %}
+    {% if rubriques contains 'perso' %}<button type="button" aria-pressed="false" data-tag="perso">{{ t.perso }}</button>{% endif %}
+    {% for s in series %}<button type="button" aria-pressed="false" data-tag="{{ s | slugify }}">{{ s }}</button>{% endfor %}
+    {% for tg in tags %}{% assign sl = tg | slugify %}{% unless sl == 'pro' or sl == 'perso' %}<button type="button" aria-pressed="false" data-tag="{{ sl }}">{{ tg }}</button>{% endunless %}{% endfor %}
+  </div>
+  <div class="grille grille--2 liste-billets">
+  {% for post in billets %}{% include carte-billet.html post=post t=t %}{% endfor %}
+  </div>
 <script>
 document.querySelectorAll('.filtres button').forEach(function (b) {
   b.addEventListener('click', function () {
-    document.querySelectorAll('.filtres button').forEach(function (x) { x.classList.remove('on'); });
-    b.classList.add('on');
+    document.querySelectorAll('.filtres button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    b.setAttribute('aria-pressed', 'true');
     var tg = b.dataset.tag;
-    document.querySelectorAll('.billet').forEach(function (el) {
-      el.style.display = !tg || (' ' + el.dataset.tags + ' ').indexOf(' ' + tg + ' ') > -1 ? '' : 'none';
-    });
-    document.querySelectorAll('.annee').forEach(function (h) {
-      var n = h.nextElementSibling, vis = false;
-      while (n && !n.classList.contains('annee')) { if (n.classList.contains('billet') && n.style.display !== 'none') vis = true; n = n.nextElementSibling; }
-      h.style.display = vis ? '' : 'none';
+    document.querySelectorAll('.liste-billets .billet').forEach(function (el) {
+      el.hidden = !(!tg || (' ' + el.dataset.tags + ' ').indexOf(' ' + tg + ' ') > -1);
     });
   });
 });
 </script>
 {% endif %}
+</div>

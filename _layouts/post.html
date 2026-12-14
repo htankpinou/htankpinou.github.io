@@ -5,22 +5,34 @@ layout: default
 {% assign t = site.data.i18n[lang] %}
 {% assign mots = content | strip_html | number_of_words %}
 {% assign minutes = mots | divided_by: 200 | plus: 1 %}
-<article class="post">
-  <h1>{{ page.title }}</h1>
-  <p class="date">{{ page.date | date: t.date_format }} · {{ minutes }} {{ t.min_read }}{% if page.tags.size > 0 %} · {{ page.tags | join: ', ' }}{% endif %}</p>
-  {{ content }}
+<article class="wrap page article">
+  <header class="article__tete">
+    <p class="article__meta">
+      {% if page.serie %}<span class="chip chip--serie">{{ page.serie }}</span>{% elsif page.rubrique %}<span class="chip chip--{{ page.rubrique }}">{{ t[page.rubrique] | default: page.rubrique }}</span>{% endif %}
+      <span>{{ page.date | date: t.date_format }}</span><span aria-hidden="true">·</span><span>{{ minutes }} {{ t.min_read }}</span>
+    </p>
+    <h1>{{ page.title | replace: ' ?', ' ?' | replace: ' !', ' !' | replace: ' :', ' :' }}</h1>
+    {% if page.description %}<p class="article__chapo">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <footer class="article__pied">
+    <p class="partage"><span>{{ t.share }}</span>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | uri_escape }}">LinkedIn</a>
+      <a href="https://wa.me/?text={{ page.title | append: ' ' | append: page.url | absolute_url | uri_escape }}">WhatsApp</a>
+      <a href="mailto:?subject={{ page.title | uri_escape }}&body={{ page.url | absolute_url | uri_escape }}">E-mail</a>
+    </p>
+    {% if page.tags.size > 0 %}<ul class="themes themes--petit">{% for tg in page.tags %}<li>{{ tg }}</li>{% endfor %}</ul>{% endif %}
+
+    {% assign billets = site.posts | where: "lang", lang %}
+    {% for p in billets %}{% if p.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
+    {% assign i_new = i | minus: 1 %}{% assign i_old = i | plus: 1 %}
+    <nav class="suite" aria-label="{{ t.notebook }}">
+      {% if i_old < billets.size %}{% assign o = billets[i_old] %}<a class="suite__lien" href="{{ o.url | relative_url }}"><span>← {{ t.previous }}</span>{{ o.title }}</a>{% else %}<span></span>{% endif %}
+      {% if i > 0 %}{% assign n = billets[i_new] %}<a class="suite__lien suite__lien--droite" href="{{ n.url | relative_url }}"><span>{{ t.next }} →</span>{{ n.title }}</a>{% endif %}
+    </nav>
+    <p><a class="lien-fleche" href="{{ t.notebook_url | relative_url }}"><span aria-hidden="true">← </span>{{ t.back_notebook }}</a></p>
+  </footer>
 </article>
-
-<p class="partage">{{ t.share }} :
-  <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | uri_escape }}">LinkedIn</a> ·
-  <a href="https://wa.me/?text={{ page.title | append: ' ' | append: page.url | absolute_url | uri_escape }}">WhatsApp</a> ·
-  <a href="mailto:?subject={{ page.title | uri_escape }}&body={{ page.url | absolute_url | uri_escape }}">E-mail</a>
-</p>
-
-{% assign billets = site.posts | where: "lang", lang %}
-{% for p in billets %}{% if p.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
-{% assign i_new = i | minus: 1 %}{% assign i_old = i | plus: 1 %}
-<nav class="suite">
-  {% if i_old < billets.size %}{% assign o = billets[i_old] %}<a href="{{ o.url | relative_url }}">← {{ o.title }}</a>{% else %}<span></span>{% endif %}
-  {% if i > 0 %}{% assign n = billets[i_new] %}<a href="{{ n.url | relative_url }}">{{ n.title }} →</a>{% endif %}
-</nav>

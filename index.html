@@ -3,25 +3,6 @@ layout: default
 title: Accueil
 lang: fr
 ref: home
+body_class: page-accueil
 ---
-<div class="home">
-  <aside class="side">
-    <img src="{{ '/assets/img/photo.jpg' | relative_url }}" alt="Harold Tankpinou Zoumenou">
-    <p class="role">{{ site.data.i18n.fr.role }}</p>
-    <p class="org">Doctorant, Sorbonne Université<br>INSERM, SPH</p>
-    <ul class="contact">
-      <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-      <li><a href="https://www.linkedin.com/in/{{ site.linkedin }}">LinkedIn</a> · <a href="https://github.com/{{ site.github }}">GitHub</a></li>
-    </ul>
-  </aside>
-
-  <div>
-    <h1>Biographie</h1>
-<p>Je suis <b>médecin spécialiste en santé publique et épidémiologie</b> et doctorant en épidémiologie et sciences des données en santé à <a href="https://www.sorbonne-universite.fr/">Sorbonne Université</a> (Inserm, Institut Sorbonne de Santé Publique). Mes travaux portent sur l'<b>inférence causale à partir de données observationnelles</b>, les <b>parcours de soins</b> et l'exploitation des <b>entrepôts de données hospitaliers</b>.</p>
-<p>Mon parcours de recherche a débuté en épidémiologie de terrain, sur des projets portant sur les maladies tropicales négligées (envenimations) et l'usage des antibiotiques au Bénin.</p>
-<p>J'ai ensuite développé des compétences plus poussées en biostatistique, en particulier en inférence causale. Mon poste de health data scientist à l'AP-HP, puis ma thèse, m'ont permis d'approfondir cette expertise et de l'élargir à l'exploitation des entrepôts de données de santé à des fins de recherche.</p>
-<p>Dans ma thèse, j'étudie les parcours de soins des patients atteints d'un cancer bronchopulmonaire : quand et pourquoi ils sont admis en réanimation, et ce que ce passage change pour leur pronostic.</p>
-
 {% include accueil.html %}
-  </div>
-</div>
