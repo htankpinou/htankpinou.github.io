@@ -2,7 +2,7 @@
 # Le service d'envoi lit le flux https://htankpinou.com/newsletter/fr.xml (textes en français ; /newsletter/en.xml pour l'anglais).
 # Un brouillon (« Publier » décoché) n'y figure jamais, donc ne part jamais par e-mail.
 actif: true
-service: ""            # nom du service, ex. Brevo (affiché sur la page Confidentialité)
-service_lieu: ""       # ex. Union européenne
+service: Brevo          # nom du service (affiché nulle part pour l'instant)
+service_lieu: Union européenne
 formulaire: ""         # adresse d'envoi du formulaire, fournie par le service (laisser vide tant que ce n'est pas configuré)
 champ_email: EMAIL     # nom du champ e-mail attendu par le service
