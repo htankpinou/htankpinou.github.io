@@ -4,7 +4,7 @@ Site Jekyll publié automatiquement par GitHub Pages à chaque modification. Tou
 
 ## Structure du site (charte graphique)
 
-- **Accueil** : bandeau bleu nuit, 3 dernières actualités, 3 derniers textes du carnet, thèmes de recherche.
+- **Accueil** : présentation, parcours en 3 étapes, deux façons de lire (réflexions / technique), derniers textes, « En clair », actualités, thèmes de recherche, contact.
 - **Actualités** (`actualites.html`, `en/news.html`) : toutes les actualités de `_data/actualites.yml`, classées par année.
 - **Carnet** (`blog.html`, `en/blog.html`, adresse `/blog/` conservée) : réflexions pro et perso, série La Minute Stat.
 - **Recherche** (`recherche.md`, `en/research.md`).
@@ -19,7 +19,9 @@ Couleurs et typographie : en haut de `assets/css/style.css` (menthe #8dc899, ble
 
 ## Champs d'un billet
 
-`rubrique: pro` ou `perso`, `serie: La Minute Stat` (facultatif), `description:` (résumé facultatif). Le carnet propose des filtres Pro, Perso, séries et étiquettes.
+`niveau: accessible` (réflexion pour tous) ou `niveau: technique`, `serie: La Minute Stat` (facultatif), `description:` (résumé facultatif). Le carnet propose des filtres Réflexions, Technique, séries et étiquettes ; l'accueil a deux portes d'entrée (« Deux façons de me lire ») qui ouvrent le carnet déjà filtré. Chaque billet se termine par « À lire ensuite ».
+
+Les textes de l'accueil (présentation, parcours en 3 étapes, « En clair ») sont dans `_data/accueil.yml`.
 
 ## Champs d'une actualité
 

@@ -1,6 +1,6 @@
 ---
 title: Le titre de ta réflexion
-rubrique: pro                # pro ou perso
+niveau: accessible           # accessible (réflexion pour tous) ou technique
 serie:                       # facultatif, ex. : La Minute Stat
 description:                 # facultatif : une phrase de résumé (sinon, le premier paragraphe)
 tags: [santé publique]       # une ou plusieurs étiquettes

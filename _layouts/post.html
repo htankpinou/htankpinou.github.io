@@ -8,7 +8,7 @@ layout: default
 <article class="wrap page article">
   <header class="article__tete">
     <p class="article__meta">
-      {% if page.serie %}<span class="chip chip--serie">{{ page.serie }}</span>{% elsif page.rubrique %}<span class="chip chip--{{ page.rubrique }}">{{ t[page.rubrique] | default: page.rubrique }}</span>{% endif %}
+      {% if page.serie %}<span class="chip chip--serie">{{ page.serie }}</span>{% elsif page.niveau %}<span class="chip chip--{{ page.niveau }}">{{ t[page.niveau] }}</span>{% endif %}
       <span>{{ page.date | date: t.date_format }}</span><span aria-hidden="true">·</span><span>{{ minutes }} {{ t.min_read }}</span>
     </p>
     <h1>{{ page.title | replace: ' ?', ' ?' | replace: ' !', ' !' | replace: ' :', ' :' }}</h1>
@@ -36,3 +36,19 @@ layout: default
     <p><a class="lien-fleche" href="{{ t.notebook_url | relative_url }}"><span aria-hidden="true">← </span>{{ t.back_notebook }}</a></p>
   </footer>
 </article>
+
+{% comment %} À lire ensuite : d'abord les billets de même série ou même niveau, puis les autres {% endcomment %}
+{% assign autres = billets | where_exp: "p", "p.url != page.url" %}
+{% if autres.size > 0 %}
+{% if page.serie %}{% assign proches = autres | where: "serie", page.serie %}{% else %}{% assign proches = autres | where: "niveau", page.niveau %}{% endif %}
+{% assign suite_liste = proches | concat: autres | uniq %}
+<section class="section section--bleu">
+  <div class="wrap">
+    <header class="section__tete"><h2>{{ t.next_reads }}</h2></header>
+    <div class="grille grille--3">
+      {% for post in suite_liste limit: 3 %}{% include carte-billet.html post=post t=t %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% include suivre.html %}

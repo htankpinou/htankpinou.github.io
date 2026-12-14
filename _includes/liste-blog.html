@@ -14,28 +14,37 @@
 {% else %}
   {% assign series = billets | map: 'serie' | compact | uniq | sort %}
   {% assign tags = billets | map: 'tags' | join: ',' | split: ',' | uniq | sort %}
-  {% assign rubriques = billets | map: 'rubrique' | compact | uniq %}
-  <div class="filtres" role="group" aria-label="Filtres">
+  {% assign niveaux = billets | map: 'niveau' | compact | uniq %}
+  <div class="filtres" role="group" aria-label="{{ t.notebook }}">
     <button type="button" aria-pressed="true" data-tag="">{{ t.all }}</button>
-    {% if rubriques contains 'pro' %}<button type="button" aria-pressed="false" data-tag="pro">{{ t.pro }}</button>{% endif %}
-    {% if rubriques contains 'perso' %}<button type="button" aria-pressed="false" data-tag="perso">{{ t.perso }}</button>{% endif %}
+    {% if niveaux contains 'accessible' %}<button type="button" aria-pressed="false" data-tag="accessible">{{ t.f_accessible }}</button>{% endif %}
+    {% if niveaux contains 'technique' %}<button type="button" aria-pressed="false" data-tag="technique">{{ t.f_technique }}</button>{% endif %}
     {% for s in series %}<button type="button" aria-pressed="false" data-tag="{{ s | slugify }}">{{ s }}</button>{% endfor %}
-    {% for tg in tags %}{% assign sl = tg | slugify %}{% unless sl == 'pro' or sl == 'perso' %}<button type="button" aria-pressed="false" data-tag="{{ sl }}">{{ tg }}</button>{% endunless %}{% endfor %}
+    {% for tg in tags %}<button type="button" aria-pressed="false" data-tag="{{ tg | slugify }}">{{ tg }}</button>{% endfor %}
   </div>
   <div class="grille grille--2 liste-billets">
   {% for post in billets %}{% include carte-billet.html post=post t=t %}{% endfor %}
   </div>
 <script>
-document.querySelectorAll('.filtres button').forEach(function (b) {
-  b.addEventListener('click', function () {
-    document.querySelectorAll('.filtres button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-    b.setAttribute('aria-pressed', 'true');
-    var tg = b.dataset.tag;
+(function () {
+  var boutons = document.querySelectorAll('.filtres button');
+  function filtrer(tg) {
+    boutons.forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.tag === tg)); });
     document.querySelectorAll('.liste-billets .billet').forEach(function (el) {
       el.hidden = !(!tg || (' ' + el.dataset.tags + ' ').indexOf(' ' + tg + ' ') > -1);
     });
+  }
+  boutons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      filtrer(b.dataset.tag);
+      var u = new URL(location.href);
+      if (b.dataset.tag) u.searchParams.set('f', b.dataset.tag); else u.searchParams.delete('f');
+      history.replaceState(null, '', u);
+    });
   });
-});
+  var f = new URLSearchParams(location.search).get('f');
+  if (f && document.querySelector('.filtres button[data-tag="' + f + '"]')) filtrer(f);
+})();
 </script>
 {% endif %}
 </div>

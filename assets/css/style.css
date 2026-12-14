@@ -100,7 +100,8 @@ b, strong { font-weight: 700; }
 
 .chip { display: inline-block; font-weight: 700; font-size: 12px; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px; background: var(--bleu-clair); color: var(--bleu); line-height: 1.4; }
 .chip--publication, .chip--pro { background: var(--bleu-clair); color: var(--bleu); }
-.chip--communication, .chip--distinction, .chip--perso { background: var(--menthe-pale); color: #2c5e3a; }
+.chip--technique { background: var(--bleu-clair); color: var(--bleu); }
+.chip--communication, .chip--distinction, .chip--accessible { background: var(--menthe-pale); color: #2c5e3a; }
 .chip--serie { background: var(--nuit); color: var(--menthe); }
 
 .lien-fleche { font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; }
@@ -114,9 +115,13 @@ b, strong { font-weight: 700; }
 .hero { background: var(--nuit); color: #fff; padding-top: 72px; }
 .hero__in { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; padding-bottom: 56px; }
 .hero__titre { color: #fff; font-size: clamp(36px, 5.2vw, 58px); line-height: 1.08; margin-bottom: 20px; }
-.hero__lead { font-size: clamp(18px, 1.8vw, 21px); line-height: 1.55; color: #dbe8ed; max-width: 34ch; margin-bottom: 32px; }
+.hero__lead { font-size: clamp(18px, 1.8vw, 21px); line-height: 1.55; color: #fff; max-width: 36ch; margin-bottom: 16px; font-weight: 500; }
+.hero__sous { color: #c9dbe2; max-width: 44ch; margin-bottom: 32px; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
 .hero__photo { margin: 0; position: relative; justify-self: end; width: min(100%, 380px); }
+.hero__legende { position: absolute; left: -28px; bottom: 28px; background: #fff; color: var(--nuit); border-radius: var(--rayon-petit); padding: 12px 18px; display: flex; flex-direction: column; font-size: 13px; line-height: 1.4; border-left: 4px solid var(--menthe); }
+.hero__legende b { font-size: 14.5px; font-weight: 800; }
+.hero__legende span { color: var(--bleu); font-weight: 500; }
 .hero__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border-radius: var(--rayon); background: var(--bleu); }
 
 /* ---------- Sections ---------- */
@@ -128,6 +133,55 @@ b, strong { font-weight: 700; }
 .grille { display: grid; gap: 24px; }
 .grille--3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .grille--2 { grid-template-columns: repeat(2, 1fr); }
+
+/* Parcours en 3 étapes : des barres qui montent, comme un graphique */
+.etapes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: e; }
+.etape { margin: 0; padding: 0 0 0 0; }
+.etape__barre { height: 136px; display: flex; align-items: flex-end; border-bottom: 2px solid var(--nuit); margin-bottom: 20px; }
+.etape__barre span { display: block; width: 72px; height: calc(var(--n) * 42px); background: var(--menthe); border-radius: 6px 6px 0 0; }
+.etape:nth-child(3) .etape__barre span { background: var(--bleu); }
+.etape__num { font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--bleu); margin: 0 0 6px; }
+.etape h3 { margin-bottom: 8px; }
+.etape p:last-child { color: var(--texte-doux); margin: 0; font-size: 16px; }
+
+/* Deux façons de me lire */
+.portes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 72px; }
+.porte { display: flex; flex-direction: column; align-items: flex-start; padding: 36px; border-radius: var(--rayon); text-decoration: none; color: var(--nuit); background: #fff; border: 1px solid var(--filet); }
+.porte h3 { font-size: 26px; font-weight: 800; margin: 18px 0 10px; }
+.porte p { color: var(--texte-doux); margin: 0 0 24px; max-width: 46ch; }
+.porte__lien { margin-top: auto; font-weight: 700; color: var(--bleu); }
+.porte:hover .porte__lien { text-decoration: underline; }
+.porte:hover { border-color: var(--bleu); color: var(--nuit); }
+.porte--technique { background: var(--nuit); border-color: var(--nuit); }
+.porte--technique h3 { color: #fff; }
+.porte--technique p { color: #c9dbe2; }
+.porte--technique .porte__lien { color: var(--menthe); }
+.porte--technique:hover { border-color: var(--menthe); }
+.porte--technique .chip { background: var(--menthe); color: var(--nuit); }
+.section__tete--suite { margin-top: 0; }
+.h2--petit { font-size: 24px; }
+
+/* En clair */
+.question { background: var(--bleu-clair); border-radius: var(--rayon); padding: 28px; }
+.question__num { margin: 0 0 16px; }
+.question__mono { height: 20px; width: auto; fill: var(--menthe); }
+.question h3 { margin-bottom: 10px; }
+.question p:last-child { margin: 0; color: var(--texte-doux); font-size: 16px; }
+.section--filet { border-top: 1px solid var(--filet); }
+
+/* Rester en contact */
+.suivre { background: var(--menthe); padding: 56px 0; }
+.suivre__in { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+.suivre h2 { margin-bottom: 8px; }
+.suivre p { margin: 0; max-width: 52ch; color: var(--nuit); }
+.suivre__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn--nuit { background: var(--nuit); color: #fff; }
+.btn--nuit:hover { background: #24485a; color: #fff; }
+.btn--contour-nuit { border-color: var(--nuit); color: var(--nuit); }
+.btn--contour-nuit:hover { background: rgba(28,55,67,.08); color: var(--nuit); }
+.billet__date { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--filet); font-size: 13.5px; color: var(--texte-doux); }
+.billet--une .billet__date { border-color: rgba(255,255,255,.15); color: #c9dbe2; }
+.billet__resume { flex: 1; }
 
 /* Carte d'actualité */
 .actu { background: #fff; border: 1px solid var(--filet); border-radius: var(--rayon); padding: 28px; display: flex; flex-direction: column; }
@@ -249,6 +303,7 @@ b, strong { font-weight: 700; }
 @media (max-width: 960px) {
   .apropos { grid-template-columns: 260px 1fr; gap: 40px; }
   .recherche-teaser { grid-template-columns: 1fr; gap: 32px; }
+  .hero__legende { left: 16px; }
 }
 
 /* ---------- Mobile ---------- */
@@ -276,6 +331,14 @@ b, strong { font-weight: 700; }
   .hero__in { grid-template-columns: 1fr; gap: 32px; padding-bottom: 40px; }
   .hero__photo { justify-self: start; width: min(100%, 300px); order: -1; }
   .hero__photo img { aspect-ratio: 1 / 1; }
+  .hero__legende { left: 12px; bottom: 12px; }
+  .etapes, .portes { grid-template-columns: 1fr; }
+  .etapes { gap: 32px; }
+  .etape__barre { height: 96px; }
+  .etape__barre span { height: calc(var(--n) * 30px); }
+  .porte { padding: 28px; }
+  .portes { margin-bottom: 56px; }
+  .suivre { padding: 44px 0; }
   .section { padding: 56px 0; }
   .grille--3, .grille--2 { grid-template-columns: 1fr; gap: 16px; }
   .actu, .billet { padding: 24px; }

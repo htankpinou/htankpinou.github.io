@@ -1,6 +1,7 @@
-{% comment %} Page d'accueil, commune au français et à l'anglais {% endcomment %}
+{% comment %} Page d'accueil, commune au français et à l'anglais. Les textes sont dans _data/accueil.yml {% endcomment %}
 {% assign lang = page.lang | default: 'fr' %}
 {% assign t = site.data.i18n[lang] %}
+{% assign a = site.data.accueil[lang] %}
 {% assign billets = site.posts | where: "lang", lang %}
 {% assign actus = site.data.actualites | where_exp: "n", "n.brouillon != true" %}
 
@@ -8,39 +9,61 @@
   <div class="wrap hero__in">
     <div class="hero__texte">
       <p class="surtitre">{{ t.roles }}</p>
-      <h1 class="hero__titre">Harold Tankpinou Zoumenou</h1>
-      <p class="hero__lead">{{ t.hero_lead }}</p>
+      <h1 class="hero__titre">{{ a.bonjour }}</h1>
+      <p class="hero__lead">{{ a.lead | replace: ' ?', ' ?' | replace: ' :', ' :' | replace: ' !', ' !' }}</p>
+      <p class="hero__sous">{{ a.sous_lead | replace: ' ?', ' ?' | replace: ' :', ' :' | replace: ' !', ' !' }}</p>
       <p class="hero__actions">
-        <a class="btn btn--menthe" href="{{ t.about_url | relative_url }}">{{ t.cta_about }}</a>
-        <a class="btn btn--contour" href="{{ t.research_url | relative_url }}">{{ t.cta_research }}</a>
+        <a class="btn btn--menthe" href="#lire">{{ a.cta_lire }}</a>
+        <a class="btn btn--contour" href="#parcours">{{ a.cta_parcours }}</a>
       </p>
     </div>
     <figure class="hero__photo">
       <img src="{{ '/assets/img/photo.jpg' | relative_url }}" alt="{% if lang == 'en' %}Portrait of{% else %}Portrait de{% endif %} Harold Tankpinou Zoumenou" width="440" height="583">
+      <figcaption class="hero__legende"><b>Harold Tankpinou Zoumenou</b><span>{{ t.role }}</span></figcaption>
     </figure>
   </div>
   {% include barres.html %}
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <header class="section__tete">
-      <h2>{{ t.latest_news }}</h2>
-      <a class="lien-fleche" href="{{ t.news_url | relative_url }}">{{ t.all_news }}<span aria-hidden="true"> →</span></a>
-    </header>
-    {% if actus.size > 0 %}
-    <div class="grille grille--3">
-      {% for n in actus limit: 3 %}{% include actu.html n=n t=t lang=lang %}{% endfor %}
-    </div>
-    {% else %}<p class="vide">{{ t.no_news }}</p>{% endif %}
-  </div>
-</section>
-
-<section class="section section--bleu">
+<section class="section" id="parcours">
   <div class="wrap">
     <header class="section__tete">
       <div>
-        <h2>{{ t.from_notebook }}</h2>
+        <h2>{{ a.parcours_titre }}</h2>
+        <p class="section__intro">{{ a.parcours_intro }}</p>
+      </div>
+      <a class="lien-fleche" href="{{ t.about_url | relative_url }}">{{ t.cta_about }}<span aria-hidden="true"> →</span></a>
+    </header>
+    <ol class="etapes">
+      {% for e in a.etapes %}
+      <li class="etape">
+        <div class="etape__barre" aria-hidden="true"><span style="--n:{{ forloop.index }}"></span></div>
+        <p class="etape__num">{{ t.step }} {{ forloop.index }}</p>
+        <h3>{{ e.titre }}</h3>
+        <p>{{ e.texte | replace: ' ?', ' ?' | replace: ' :', ' :' | replace: ' !', ' !' }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--bleu" id="lire">
+  <div class="wrap">
+    <header class="section__tete"><h2>{{ a.portes_titre }}</h2></header>
+    <div class="portes">
+      {% for pt in a.portes %}
+      <a class="porte porte--{{ pt.cle }}" href="{{ t.notebook_url | relative_url }}?f={{ pt.cle }}">
+        <span class="porte__chip chip chip--{{ pt.cle }}">{{ t[pt.cle] }}</span>
+        <h3>{{ pt.titre }}</h3>
+        <p>{{ pt.texte | replace: ' ?', ' ?' | replace: ' :', ' :' | replace: ' !', ' !' }}</p>
+        <span class="porte__lien">{{ pt.lien }}<span aria-hidden="true"> →</span></span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <header class="section__tete section__tete--suite">
+      <div>
+        <h2 class="h2--petit">{{ t.from_notebook }}</h2>
         <p class="section__intro">{{ t.notebook_intro }}</p>
       </div>
       {% if billets.size > 0 %}<a class="lien-fleche" href="{{ t.notebook_url | relative_url }}">{{ t.all_posts }}<span aria-hidden="true"> →</span></a>{% endif %}
@@ -65,6 +88,40 @@
 </section>
 
 <section class="section">
+  <div class="wrap">
+    <header class="section__tete">
+      <div>
+        <h2>{{ a.enclair_titre }}</h2>
+        <p class="section__intro">{{ a.enclair_intro }}</p>
+      </div>
+    </header>
+    <div class="grille grille--3 enclair">
+      {% for q in a.questions %}
+      <div class="question">
+        <p class="question__num" aria-hidden="true">{% include monogramme.html class="question__mono" %}</p>
+        <h3>{{ q.q | replace: ' ?', ' ?' | replace: ' :', ' :' | replace: ' !', ' !' }}</h3>
+        <p>{{ q.r | replace: ' ?', ' ?' | replace: ' :', ' :' | replace: ' !', ' !' }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--filet">
+  <div class="wrap">
+    <header class="section__tete">
+      <h2>{{ t.latest_news }}</h2>
+      <a class="lien-fleche" href="{{ t.news_url | relative_url }}">{{ t.all_news }}<span aria-hidden="true"> →</span></a>
+    </header>
+    {% if actus.size > 0 %}
+    <div class="grille grille--3">
+      {% for n in actus limit: 3 %}{% include actu.html n=n t=t lang=lang %}{% endfor %}
+    </div>
+    {% else %}<p class="vide">{{ t.no_news }}</p>{% endif %}
+  </div>
+</section>
+
+<section class="section section--filet">
   <div class="wrap recherche-teaser">
     <div>
       <h2>{{ t.research_themes }}</h2>
@@ -74,3 +131,5 @@
     <ul class="themes">{% for th in t.themes %}<li>{{ th }}</li>{% endfor %}</ul>
   </div>
 </section>
+
+{% include suivre.html %}

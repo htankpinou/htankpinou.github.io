@@ -1,11 +1,13 @@
 {% assign post = include.post %}{% assign t = include.t %}
-{% capture slugs %}{{ post.rubrique | slugify }} {% if post.serie %}{{ post.serie | slugify }} {% endif %}{% for tg in post.tags %}{{ tg | slugify }} {% endfor %}{% endcapture %}
+{% assign mots = post.content | strip_html | number_of_words %}{% assign minutes = mots | divided_by: 200 | plus: 1 %}
+{% capture slugs %}{{ post.niveau }} {% if post.serie %}{{ post.serie | slugify }} {% endif %}{% for tg in post.tags %}{{ tg | slugify }} {% endfor %}{% endcapture %}
 <article class="billet{% if include.une %} billet--une{% endif %}" data-tags="{{ slugs | strip }}">
   <p class="billet__meta">
-    {% if post.serie %}<span class="chip chip--serie">{{ post.serie }}</span>{% elsif post.rubrique %}<span class="chip chip--{{ post.rubrique }}">{{ t[post.rubrique] | default: post.rubrique }}</span>{% endif %}
+    {% if post.serie %}<span class="chip chip--serie">{{ post.serie }}</span>{% elsif post.niveau %}<span class="chip chip--{{ post.niveau }}">{{ t[post.niveau] }}</span>{% endif %}
     {% if include.une %}<span class="billet__une">{{ t.featured }}</span>{% endif %}
-    <span>{{ post.date | date: t.date_format }}</span>
+    <span>{{ minutes }} {{ t.min_read }}</span>
   </p>
   <h3 class="billet__titre"><a href="{{ post.url | relative_url }}">{{ post.title | replace: ' ?', ' ?' | replace: ' !', ' !' | replace: ' :', ' :' }}</a></h3>
-  <p class="billet__resume">{{ post.description | default: post.excerpt | strip_html | truncatewords: 32 }}</p>
+  <p class="billet__resume">{{ post.description | default: post.excerpt | strip_html | truncatewords: 28 }}</p>
+  <p class="billet__date">{{ post.date | date: t.date_format }}</p>
 </article>

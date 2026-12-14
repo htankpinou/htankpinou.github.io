@@ -1,0 +1,73 @@
+# Textes de la page d'accueil (français / anglais). Modifie librement les phrases.
+fr:
+  bonjour: "Bonjour, moi c'est Harold."
+  lead: "Je suis médecin et épidémiologiste. Mon métier : faire parler les données de santé pour mieux comprendre le parcours des patients, et les aider à être mieux soignés."
+  sous_lead: "Ici, je partage mon actualité, mes travaux de recherche, et des textes pour tous les publics, des plus accessibles aux plus techniques."
+  cta_lire: "Commencer la lecture"
+  cta_parcours: "Mon parcours"
+  parcours_titre: "Mon parcours en trois étapes"
+  parcours_intro: "Du terrain aux grandes bases de données hospitalières."
+  etapes:
+    - titre: "Médecin, sur le terrain au Bénin"
+      texte: "Épidémiologie de terrain : morsures de serpent, usage des antibiotiques. Comprendre la santé d'une population, au plus près des patients."
+    - titre: "Data scientist à l'AP-HP"
+      texte: "Les données produites à l'hôpital deviennent un outil de recherche. J'apprends à les exploiter, et à répondre à des questions de cause à effet."
+    - titre: "Doctorant à Sorbonne Université"
+      texte: "Ma thèse suit le parcours des patients atteints d'un cancer du poumon, et ce que change pour eux un passage en réanimation."
+  portes_titre: "Deux façons de me lire"
+  portes:
+    - cle: accessible
+      titre: "Réflexions"
+      texte: "Pour tout le monde. Des textes courts sur la santé, la recherche, mon parcours et ce qui m'interpelle. Aucune formule."
+      lien: "Lire les réflexions"
+    - cle: technique
+      titre: "Billets techniques"
+      texte: "Pour les curieux de méthode : inférence causale, données hospitalières, statistique appliquée. Et la série La Minute Stat, une notion en quelques minutes."
+      lien: "Lire les billets techniques"
+  enclair_titre: "En clair"
+  enclair_intro: "Trois mots de mon métier, expliqués simplement."
+  questions:
+    - q: "Un épidémiologiste, ça fait quoi ?"
+      r: "Il étudie la santé des populations : qui tombe malade, pourquoi, et ce qui marche pour l'éviter ou mieux soigner."
+    - q: "L'inférence causale, c'est quoi ?"
+      r: "Chercher à savoir si un traitement ou une décision cause vraiment un effet, et pas seulement s'ils vont ensemble. Le tout, à partir de données recueillies en dehors d'un essai clinique."
+    - q: "Un entrepôt de données de santé ?"
+      r: "Une base sécurisée qui rassemble les informations produites pendant les soins à l'hôpital, pour faire de la recherche."
+  suivre_titre: "On reste en contact ?"
+  suivre_texte: "Je publie les nouveaux textes au fil de l'eau. Le plus simple pour ne rien manquer : LinkedIn, ou le flux RSS."
+en:
+  bonjour: "Hi, I'm Harold."
+  lead: "I'm a physician and epidemiologist. My job: making health data speak, to better understand patients' care pathways and help them get better care."
+  sous_lead: "Here I share my news, my research, and writing for every audience, from the most accessible to the most technical."
+  cta_lire: "Start reading"
+  cta_parcours: "My background"
+  parcours_titre: "My path in three steps"
+  parcours_intro: "From the field to large hospital databases."
+  etapes:
+    - titre: "Physician, in the field in Benin"
+      texte: "Field epidemiology: snakebites, antibiotic use. Understanding a population's health, close to patients."
+    - titre: "Data scientist at AP-HP"
+      texte: "Data produced in hospitals becomes a research tool. I learn to use it, and to answer cause-and-effect questions."
+    - titre: "PhD candidate at Sorbonne Université"
+      texte: "My PhD follows the care pathways of patients with lung cancer, and what an intensive care stay changes for them."
+  portes_titre: "Two ways to read me"
+  portes:
+    - cle: accessible
+      titre: "Thoughts"
+      texte: "For everyone. Short pieces on health, research, my path and what catches my attention. No formulas."
+      lien: "Read the thoughts"
+    - cle: technique
+      titre: "Technical posts"
+      texte: "For the method-curious: causal inference, hospital data, applied statistics. Plus La Minute Stat, one idea in a few minutes."
+      lien: "Read the technical posts"
+  enclair_titre: "In plain words"
+  enclair_intro: "Three words from my job, simply explained."
+  questions:
+    - q: "What does an epidemiologist do?"
+      r: "They study the health of populations: who gets sick, why, and what works to prevent it or treat it better."
+    - q: "What is causal inference?"
+      r: "Finding out whether a treatment or a decision really causes an effect, not just whether they go together, using data collected outside a clinical trial."
+    - q: "A health data warehouse?"
+      r: "A secure database that brings together the information produced during hospital care, for research."
+  suivre_titre: "Shall we keep in touch?"
+  suivre_texte: "I publish new pieces as they come. The easiest way not to miss any: LinkedIn, or the RSS feed."

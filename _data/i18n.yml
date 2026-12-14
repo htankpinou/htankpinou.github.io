@@ -20,7 +20,7 @@ fr:
   latest_news: Dernières actualités
   all_news: Toutes les actualités
   from_notebook: Dans le carnet
-  notebook_intro: Réflexions professionnelles et personnelles, et la série La Minute Stat.
+  notebook_intro: Les derniers textes, accessibles ou techniques.
   all_posts: Tout le carnet
   featured: À la une
   read: Lire
@@ -35,8 +35,14 @@ fr:
   rss: Flux RSS
   contact: Contact
   all: Tout
-  pro: Pro
-  perso: Perso
+  accessible: Réflexion
+  technique: Technique
+  f_accessible: Réflexions
+  f_technique: Technique
+  next_reads: À lire ensuite
+  linkedin_follow: Suivre sur LinkedIn
+  rss_follow: S'abonner au flux RSS
+  step: Étape
   series: Série
   previous: Précédent
   next: Suivant
@@ -73,7 +79,7 @@ en:
   latest_news: Latest news
   all_news: All news
   from_notebook: From the notebook
-  notebook_intro: Professional and personal thoughts, and the La Minute Stat series.
+  notebook_intro: The latest pieces, accessible or technical.
   all_posts: Whole notebook
   featured: Featured
   read: Read
@@ -88,8 +94,14 @@ en:
   rss: RSS feed
   contact: Contact
   all: All
-  pro: Work
-  perso: Personal
+  accessible: Thought
+  technique: Technical
+  f_accessible: Thoughts
+  f_technique: Technical
+  next_reads: Read next
+  linkedin_follow: Follow on LinkedIn
+  rss_follow: Subscribe via RSS
+  step: Step
   series: Series
   previous: Previous
   next: Next

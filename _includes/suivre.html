@@ -1,0 +1,13 @@
+{% assign lang = page.lang | default: 'fr' %}{% assign t = site.data.i18n[lang] %}{% assign a = site.data.accueil[lang] %}
+<section class="suivre">
+  <div class="wrap suivre__in">
+    <div>
+      <h2>{{ a.suivre_titre | replace: ' ?', ' ?' | replace: ' :', ' :' | replace: ' !', ' !' }}</h2>
+      <p>{{ a.suivre_texte | replace: ' ?', ' ?' | replace: ' :', ' :' | replace: ' !', ' !' }}</p>
+    </div>
+    <p class="suivre__actions">
+      {% if site.linkedin %}<a class="btn btn--nuit" href="https://www.linkedin.com/in/{{ site.linkedin }}">{{ t.linkedin_follow }}</a>{% endif %}
+      <a class="btn btn--contour-nuit" href="{{ '/feed.xml' | relative_url }}">{{ t.rss_follow }}</a>
+    </p>
+  </div>
+</section>
