@@ -7,7 +7,6 @@ ref: research
 ---
 
 
-**Thèmes :** inférence causale et émulation d'essais cibles, analyse de séquences de parcours de soins, données massives hospitalières (OMOP-CDM), santé publique en Afrique de l'Ouest.
 
 ## Thèse
 

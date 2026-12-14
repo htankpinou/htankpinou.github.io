@@ -7,7 +7,6 @@ ref: research
 ---
 
 
-**Topics:** causal inference and target trial emulation, sequence analysis of care pathways, large-scale hospital data (OMOP-CDM), public health in West Africa.
 
 ## PhD
 

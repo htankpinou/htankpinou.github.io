@@ -192,6 +192,29 @@ content:
         type: object
         fields: *accueil
 
+  - name: recherche-themes
+    label: "Thèmes de recherche (page Recherche)"
+    type: file
+    path: _data/recherche.yml
+    format: yaml
+    fields:
+      - name: fr
+        label: Français
+        type: object
+        fields: &rthemes
+          - { name: titre, label: Titre, type: string }
+          - name: themes
+            label: Thèmes
+            type: object
+            list: true
+            fields:
+              - { name: titre, label: Thème, type: string }
+              - { name: texte, label: Explication, type: text }
+      - name: en
+        label: English
+        type: object
+        fields: *rthemes
+
   - name: contact
     label: Coordonnées
     type: file

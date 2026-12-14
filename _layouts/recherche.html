@@ -3,9 +3,22 @@ layout: default
 ---
 {% assign lang = page.lang | default: 'fr' %}
 {% assign pub = site.data.publications %}
+{% assign r = site.data.recherche[lang] %}
 <div class="wrap page">
+  <h1>{{ page.title }}</h1>
+  <section class="rthemes" aria-labelledby="rthemes-titre">
+    <h2 id="rthemes-titre" class="sr">{{ r.titre }}</h2>
+    <ol class="rthemes__liste">
+      {% for th in r.themes %}
+      <li class="rtheme">
+        <span class="rtheme__barre" aria-hidden="true"><span style="--n:{{ forloop.index }}"></span></span>
+        <h3>{{ th.titre }}</h3>
+        <p>{{ th.texte | replace: ' :', ' :' }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
   <div class="prose prose--large">
-    <h1>{{ page.title }}</h1>
     {{ content }}
     <h2>{% if lang == 'en' %}Publications{% else %}Articles publiés{% endif %}</h2>
     <ul class="pubs">

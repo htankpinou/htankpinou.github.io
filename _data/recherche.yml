@@ -1,0 +1,23 @@
+# Thèmes de recherche affichés en haut de la page Recherche (français / anglais).
+fr:
+  titre: Mes thèmes de recherche
+  themes:
+    - titre: Inférence causale
+      texte: "Estimer l'effet réel d'un traitement ou d'une décision à partir des données de soins, en reproduisant la logique d'un essai clinique (émulation d'essais cibles)."
+    - titre: Parcours de soins
+      texte: "Décrire et comparer le chemin des patients à l'hôpital, étape par étape, grâce à l'analyse de séquences."
+    - titre: Données hospitalières
+      texte: "Exploiter les entrepôts de données de santé, organisés selon le standard international OMOP-CDM."
+    - titre: Santé publique en Afrique de l'Ouest
+      texte: "Usage des antibiotiques, envenimations, maladies chroniques : des questions de terrain, au Bénin notamment."
+en:
+  titre: My research themes
+  themes:
+    - titre: Causal inference
+      texte: "Estimating the real effect of a treatment or a decision from care data, by mimicking the logic of a clinical trial (target trial emulation)."
+    - titre: Care pathways
+      texte: "Describing and comparing patients' journeys through hospital, step by step, with sequence analysis."
+    - titre: Hospital data
+      texte: "Using health data warehouses organised with the international OMOP-CDM standard."
+    - titre: Public health in West Africa
+      texte: "Antibiotic use, snakebite envenoming, chronic diseases: field questions, especially in Benin."
