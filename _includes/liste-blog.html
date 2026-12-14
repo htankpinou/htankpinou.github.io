@@ -42,7 +42,7 @@
       history.replaceState(null, '', u);
     });
   });
-  var f = new URLSearchParams(location.search).get('f');
+  var f = new URLSearchParams(location.search).get('f') || location.hash.slice(1);
   if (f && document.querySelector('.filtres button[data-tag="' + f + '"]')) filtrer(f);
 })();
 </script>
